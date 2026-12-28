@@ -500,44 +500,6 @@ function ledgerlySalarySlipPrint(slip,employee,profile){
  const employerRows=[['Employer PF',slip.employer_pf],['Employer ESI',slip.employer_esi]].filter(([,v])=>Number(v||0)!==0);
  const employerHtml=employerRows.length?`<h3>Company contributions</h3><table>${employerRows.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="amount">${money(v)}</td></tr>`).join('')}</table>`:'';
  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Salary Slip - ${esc(employee.employee_name)}</title><style>*{box-sizing:border-box}body{font:11px Arial,sans-serif;color:#222;padding:18px;max-width:680px;margin:0 auto}h1{font-size:19px;margin:0 0 3px}h2{font-size:15px;margin:14px 0 8px}h3{font-size:11px;margin:12px 0 5px;text-transform:uppercase;letter-spacing:.5px}.muted{color:#666;font-size:9px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;background:#f5f5f5;padding:9px;margin:10px 0}.meta div{padding:2px 0}.meta b{display:block;color:#666;font-size:8px;text-transform:uppercase;margin-bottom:2px}table{width:100%;border-collapse:collapse}td{padding:5px 7px;border-bottom:1px solid #e5e5e5}.amount{text-align:right;font-weight:600}.total{display:flex;justify-content:space-between;margin-top:9px;padding:9px;background:#eee;font-size:15px;font-weight:bold}.foot{margin-top:14px;color:#666;font-size:8px}@page{size:A5;margin:9mm}@media print{body{padding:0;max-width:none}}</style></head><body><h1>${esc(profile?.company_name||'Company')}</h1><div class="muted">${esc([profile?.address,profile?.city,profile?.state,profile?.country].filter(Boolean).join(', '))}</div><h2>Salary Slip</h2><div class="meta"><div><b>Employee</b>${esc(employee.employee_name)}</div><div><b>Employee ID</b>${esc(employee.employee_code||'—')}</div><div><b>Designation</b>${esc(employee.designation||'—')}</div><div><b>Salary month</b>${esc(month)}</div></div><h3>Earnings & deductions</h3><table>${lineRows}</table>${employerHtml}<div class="total"><span>Net take-home salary</span><span>${money(slip.net_salary)}</span></div><div class="foot">Employer contributions are shown separately and are not deducted from employee take-home pay. Verify statutory payroll calculations before issuing.</div><script>window.onload=()=>window.print()<\/script>
-<script>
-(function(){
- const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
- const el=id=>document.getElementById(id);
- let expenseRows=[];
- async function client(){if(typeof ledgerlyAuthClient==='undefined')throw new Error('Ledgerly connection is not ready. Sign in again.');const {data:{session}}=await ledgerlyAuthClient.auth.getSession();if(!session)throw new Error('Please sign in again.');return ledgerlyAuthClient;}
- async function bid(){if(typeof ledgerlyCurrentBusinessId!=='function')throw new Error('Business profile is not ready. Save your business profile first.');return await ledgerlyCurrentBusinessId();}
- async function load(){
-  const c=await client(), business=await bid();
-  const {data,error}=await c.from('expenses').select('*').eq('business_id',business).order('expense_date',{ascending:false}).limit(500);
-  if(error)throw error;expenseRows=data||[];
-  const now=new Date(), month=now.toISOString().slice(0,7);
-  const monthTotal=expenseRows.filter(x=>String(x.expense_date).slice(0,7)===month).reduce((a,x)=>a+Number(x.amount||0),0);
-  el('expenseMonthTotal').textContent=money(monthTotal);
-  el('expenseAllTotal').textContent=money(expenseRows.reduce((a,x)=>a+Number(x.amount||0),0));
-  el('expenseCount').textContent=expenseRows.length;
-  el('expenseRows').innerHTML=expenseRows.length?expenseRows.map(x=>`<tr><td>${esc(x.expense_date||'')}</td><td>${esc(x.expense_name||'')}</td><td>${esc(x.category||'')}</td><td>${esc(x.payment_method||'')}</td><td>${money(x.amount)}</td><td>${x.receipt_path?`<button class="btn alt" type="button" onclick="ledgerlyOpenReceipt('${x.id}')">View</button>`:'—'}</td><td><button class="btn alt" type="button" onclick="ledgerlyEditExpense('${x.id}')">Edit</button> <button class="btn alt" type="button" onclick="ledgerlyDeleteExpense('${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7">No expenses saved yet.</td></tr>';
- }
- function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- el('expenseDate').value=new Date().toISOString().slice(0,10);
- el('expenseForm').addEventListener('submit',async e=>{
-  e.preventDefault();const btn=el('expenseSave');btn.disabled=true;el('expenseStatus').textContent='Saving…';
-  try{
-   const c=await client(),business=await bid(),file=el('expenseReceipt').files[0];let receipt_path=null;
-   if(file){if(file.size>8*1024*1024)throw new Error('Receipt must be 8 MB or smaller.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');receipt_path=business+'/'+crypto.randomUUID()+'-'+safe;const {error}=await c.storage.from('expense-receipts').upload(receipt_path,file,{upsert:false,contentType:file.type||'application/octet-stream'});if(error)throw error;}
-   const {error}=await c.from('expenses').insert({business_id:business,expense_name:el('expenseName').value.trim(),amount:Number(el('expenseAmount').value),category:el('expenseCategory').value,expense_date:el('expenseDate').value,payment_method:el('expenseMethod').value,receipt_path});
-   if(error)throw error;el('expenseForm').reset();el('expenseDate').value=new Date().toISOString().slice(0,10);el('expenseStatus').textContent='Expense saved.';await load();
-  }catch(err){el('expenseStatus').textContent='Save failed: '+err.message;}finally{btn.disabled=false;}
- });
- window.ledgerlyEditExpense=async id=>{const x=expenseRows.find(r=>r.id===id);if(!x)return;const name=prompt('Expense name',x.expense_name);if(name===null)return;const amount=prompt('Amount (INR)',x.amount);if(amount===null)return;try{const c=await client(),business=await bid();const {error}=await c.from('expenses').update({expense_name:name.trim(),amount:Number(amount)}).eq('id',id).eq('business_id',business);if(error)throw error;await load();}catch(e){alert('Update failed: '+e.message);}};
- window.ledgerlyDeleteExpense=async id=>{if(!confirm('Delete this expense record?'))return;try{const c=await client(),business=await bid();const {error}=await c.from('expenses').delete().eq('id',id).eq('business_id',business);if(error)throw error;await load();}catch(e){alert('Delete failed: '+e.message);}};
- window.ledgerlyOpenReceipt=async id=>{const x=expenseRows.find(r=>r.id===id);if(!x?.receipt_path)return;try{const c=await client(),{data,error}=await c.storage.from('expense-receipts').createSignedUrl(x.receipt_path,60);if(error)throw error;window.open(data.signedUrl,'_blank','noopener');}catch(e){alert('Receipt unavailable: '+e.message);}};
- window.ledgerlyExportExpenses=()=>{const rows=[['Date','Expense','Category','Payment method','Amount'],...expenseRows.map(x=>[x.expense_date,x.expense_name,x.category,x.payment_method,x.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ledgerly-expenses.csv';a.click();URL.revokeObjectURL(a.href);};
- window.ledgerlyLoadExpenses=()=>load().catch(e=>{el('expenseRows').innerHTML='<tr><td colspan="7">Unable to load expenses: '+esc(e.message)+'</td></tr>';});
- const oldGo=window.go;window.go=function(page){if(typeof oldGo==='function')oldGo(page);if(page==='expenses')window.ledgerlyLoadExpenses();};
- document.addEventListener('DOMContentLoaded',()=>{if(el('expenses'))window.ledgerlyLoadExpenses();});
-})();
-<\/script>
 </body></html>`);
  w.document.close();
 }
