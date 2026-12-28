@@ -38,6 +38,19 @@ body.ledgerly-authenticated #ledgerlyAuth{display:none !important}
 body.ledgerly-authenticated .app{display:flex !important}
 @media(max-width:620px){body.ledgerly-authenticated .app{display:block !important}}
 </style>
+
+<style>
+/* Reliable touch navigation and readable mobile workspace */
+.nav{position:relative;z-index:5;touch-action:pan-x}
+.nav button{position:relative;z-index:6;min-height:40px;touch-action:manipulation}
+@media(max-width:620px){
+ .nav{padding-bottom:4px;overscroll-behavior-x:contain}
+ .nav button{flex:0 0 auto;font-size:12px;padding:11px 13px}
+ #business .panel{max-width:100%!important}
+ #business .field input,#business .field textarea{width:100%;min-height:46px;font-size:16px}
+ #business .btn{min-height:46px}
+}
+</style>
 </head><body>
 <div id="ledgerlyAuth">
  <main class="auth-card">
@@ -90,7 +103,22 @@ body.ledgerly-authenticated .app{display:flex !important}
 <div class="modalback" id="gstModal"><div class="modal"><div class="modalhead"><h2 class="ct">Add GST record</h2><button class="close" onclick="closeM('gstModal')">✕</button></div><div class="field"><label>GST PERIOD</label><input placeholder="e.g. Dec 2026"></div><div class="field"><label>TAXABLE AMOUNT</label><input type="number" placeholder="INR"></div><button class="btn" onclick="closeM('gstModal');alert('GST form UI ready; database connection comes next.')">Save record</button></div></div>
 <div class="modalback" id="docModal"><div class="modal"><div class="modalhead"><h2 class="ct">Create legal draft</h2><button class="close" onclick="closeM('docModal')">✕</button></div><div class="field"><label>DOCUMENT TYPE</label><select><option>Service agreement</option><option>Non-disclosure agreement</option><option>Employment offer</option></select></div><div class="field"><label>DOCUMENT TITLE</label><input placeholder="Enter document title"></div><button class="btn" onclick="closeM('docModal');alert('Document UI ready; AI connection comes next.')">Create draft</button></div></div>
 <script>
-function go(p){document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));document.getElementById(p).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=p[0].toUpperCase()+p.slice(1);scrollTo(0,0)}document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>go(x.dataset.page)));function openM(id){document.getElementById(id).classList.add('open')}function closeM(id){document.getElementById(id).classList.remove('open')}function addInvoice(){let c=document.getElementById('customer').value.trim(),n=document.getElementById('invno').value.trim(),a=Number(document.getElementById('amount').value);if(!c||!n||a<=0){alert('Enter customer, invoice number and valid amount.');return}let tr=document.createElement('tr');[n,c,new Date().toLocaleDateString('en-IN'),'₹'+a.toLocaleString('en-IN')].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.innerHTML='<span class="pill">DRAFT</span>';tr.appendChild(td);document.getElementById('rows').prepend(tr);document.getElementById('pending').textContent=String(Number(document.getElementById('pending').textContent)+1).padStart(2,'0');closeM('invoiceModal');alert('Draft added to this preview only; not saved to Supabase.')}</script>
+function go(p){
+ const target=document.getElementById(p);
+ if(!target){console.error('Ledgerly page not found:',p);return;}
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));
+ target.classList.add('show');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+ const crumb=document.getElementById('crumb');if(crumb)crumb.textContent=p[0].toUpperCase()+p.slice(1);
+ if(p==='business' && window.ledgerlyAuthClient){ledgerlyAuthClient.auth.getUser().then(({data})=>{if(data?.user)ledgerlyLoadBusinessProfile(data.user);});}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelector('.nav')?.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-page]');
+ if(!button)return;
+ event.preventDefault();event.stopPropagation();go(button.dataset.page);
+});
+document.querySelectorAll('.nav button[data-page]').forEach(button=>{button.type='button';button.setAttribute('aria-label','Open '+button.dataset.page);});function openM(id){document.getElementById(id).classList.add('open')}function closeM(id){document.getElementById(id).classList.remove('open')}function addInvoice(){let c=document.getElementById('customer').value.trim(),n=document.getElementById('invno').value.trim(),a=Number(document.getElementById('amount').value);if(!c||!n||a<=0){alert('Enter customer, invoice number and valid amount.');return}let tr=document.createElement('tr');[n,c,new Date().toLocaleDateString('en-IN'),'₹'+a.toLocaleString('en-IN')].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.innerHTML='<span class="pill">DRAFT</span>';tr.appendChild(td);document.getElementById('rows').prepend(tr);document.getElementById('pending').textContent=String(Number(document.getElementById('pending').textContent)+1).padStart(2,'0');closeM('invoiceModal');alert('Draft added to this preview only; not saved to Supabase.')}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Ledgerly authentication: use only Supabase anon/publishable key here.
