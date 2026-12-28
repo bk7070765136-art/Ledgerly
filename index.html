@@ -57,12 +57,28 @@ body.ledgerly-authenticated .app{display:flex !important}
   <div class="auth-help">Secure sign-in for your Ledgerly workspace. Confirm your email if asked.</div>
  </main>
 </div>
-<div class="app"><aside class="side"><div class="brand"><span class="logo">L</span> LEDGERLY</div><nav class="nav"><div class="cap">WORKSPACE</div><button class="active" data-page="overview">◫ Overview</button><button data-page="invoices">▤ Invoices</button><button data-page="payroll">♙ Payroll</button><button data-page="tax">◈ Tax & GST</button><button data-page="documents">▧ Legal studio</button><div class="cap">MANAGEMENT</div><button data-page="analytics">⌁ Analytics</button><button data-page="billing">◇ Plans & billing</button><button data-page="support">? Support</button></nav><div class="note"><span style="color:var(--gold)">✦ PRIVATE BUSINESS WORKSPACE</span><br>One considered place for finance, people and compliance workflows.</div></aside><main class="main"><header class="top"><span class="muted">LEDGERLY / <b id="crumb">Overview</b></span><span class="user"><span class="avatar">A</span> Acme Studio</span></header><div class="content">
+<div class="app"><aside class="side"><div class="brand"><span class="logo">L</span> LEDGERLY</div><nav class="nav"><div class="cap">WORKSPACE</div><button class="active" data-page="overview">◫ Overview</button><button data-page="invoices">▤ Invoices</button><button data-page="payroll">♙ Payroll</button><button data-page="tax">◈ Tax & GST</button><button data-page="documents">▧ Legal studio</button><div class="cap">MANAGEMENT</div><button data-page="business">▣ Business profile</button><button data-page="analytics">⌁ Analytics</button><button data-page="billing">◇ Plans & billing</button><button data-page="support">? Support</button></nav><div class="note"><span style="color:var(--gold)">✦ PRIVATE BUSINESS WORKSPACE</span><br>One considered place for finance, people and compliance workflows.</div></aside><main class="main"><header class="top"><span class="muted">LEDGERLY / <b id="crumb">Overview</b></span><span class="user"><span class="avatar">A</span> Acme Studio</span></header><div class="content">
 <section id="overview" class="section show"><div class="heading"><div><div class="eyebrow">EXECUTIVE OVERVIEW</div><h1>Good morning, Acme.</h1><p class="muted">Your business at a glance. Thoughtfully organised, ready for what’s next.</p></div><button class="btn" onclick="openM('invoiceModal')">＋ Create invoice</button></div><div class="stats"><div class="card"><div class="label">MONTHLY REVENUE</div><div class="num">₹2,48,500</div><div class="green">↑ 12.8% versus last month</div></div><div class="card"><div class="label">OPEN INVOICES</div><div class="num" id="pending">08</div><div class="green">₹64,200 outstanding</div></div><div class="card"><div class="label">TEAM MEMBERS</div><div class="num">12</div><div class="green">Payroll workspace ready</div></div><div class="card"><div class="label">COMPLIANCE TASKS</div><div class="num">03</div><div class="green">Next review · 10 Jan</div></div></div><div class="grid"><div class="card"><h2 class="ct">Recent activity</h2><p class="desc">A considered view of what has changed.</p><div class="activity"><span class="ico">₹</span><div class="act"><b>Invoice INV-1048 created</b><small>Today · Acme Supplies</small></div><span class="pill">CREATED</span></div><div class="activity"><span class="ico">✓</span><div class="act"><b>November payroll prepared</b><small>Yesterday · 12 employees</small></div><span class="pill">READY</span></div><div class="activity"><span class="ico">▧</span><div class="act"><b>Service agreement draft saved</b><small>26 Dec · Legal studio</small></div><span class="pill">DRAFT</span></div></div><div class="card"><h2 class="ct">Quick actions</h2><p class="desc">Your most-used business tools.</p><div class="quick"><button onclick="openM('invoiceModal')">▤<b>New invoice</b><small>Prepare a bill</small></button><button onclick="go('payroll')">♙<b>Payroll</b><small>Salary records</small></button><button onclick="go('tax')">◈<b>GST workspace</b><small>Tax records</small></button><button onclick="go('documents')">▧<b>Legal studio</b><small>Document drafts</small></button></div></div></div></section>
 <section id="invoices" class="section"><div class="eyebrow">FINANCE</div><h1>Invoices</h1><p class="muted">Create, organise and track customer billing.</p><button class="btn" style="margin-top:15px" onclick="openM('invoiceModal')">＋ New invoice</button><div class="card panel" style="overflow:auto"><table class="table"><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="rows"><tr><td>INV-1048</td><td>Acme Supplies</td><td>28 Dec 2026</td><td>₹18,500</td><td><span class="pill">CREATED</span></td></tr><tr><td>INV-1047</td><td>Northstar Works</td><td>24 Dec 2026</td><td>₹32,000</td><td><span class="pill">PAID</span></td></tr></tbody></table></div></section>
 <section id="payroll" class="section"><div class="eyebrow">PEOPLE OPERATIONS</div><h1>Payroll & salary slips</h1><p class="muted">Manage employee pay information and prepare monthly salary records.</p><div class="card panel"><div class="empty">No employee records connected yet.<br><button class="btn" onclick="openM('employeeModal')">＋ Add employee</button></div></div></section>
 <section id="tax" class="section"><div class="eyebrow">COMPLIANCE</div><h1>Tax & GST</h1><p class="muted">Organise tax periods, GST records and preparation status.</p><div class="card panel"><div class="empty">Your GST workspace is ready for records.<br><button class="btn" onclick="openM('gstModal')">＋ Add GST record</button></div><div class="notice">This tool organises information and calculations. GST returns require review and filing through authorised processes.</div></div></section>
 <section id="documents" class="section"><div class="eyebrow">DOCUMENT STUDIO</div><h1>Legal documents</h1><p class="muted">Prepare, organise and review business document drafts.</p><div class="card panel"><div class="empty">Your document library is waiting for its first draft.<br><button class="btn" onclick="openM('docModal')">＋ Create document</button></div><div class="notice">Generated documents are drafts, not legal advice. Have important agreements reviewed by a qualified professional.</div></div></section>
+<section id="business" class="section">
+<div class="eyebrow">BUSINESS SETTINGS</div><h1>Business profile</h1>
+<p class="muted">Save your company details securely to your Ledgerly workspace.</p>
+<div class="card panel" style="max-width:760px"><form id="businessProfileForm">
+<div class="field"><label>COMPANY NAME *</label><input id="bpCompanyName" required maxlength="160" placeholder="Your registered business name"></div>
+<div class="field"><label>BUSINESS TYPE</label><input id="bpBusinessType" maxlength="100" placeholder="e.g. Private Limited, Sole Proprietorship"></div>
+<div class="field"><label>GSTIN</label><input id="bpGstin" maxlength="15" placeholder="15-character GSTIN"></div>
+<div class="field"><label>PAN NUMBER</label><input id="bpPan" maxlength="10" placeholder="PAN"></div>
+<div class="field"><label>BUSINESS EMAIL</label><input id="bpEmail" type="email" maxlength="254" placeholder="accounts@company.com"></div>
+<div class="field"><label>PHONE</label><input id="bpPhone" type="tel" maxlength="30" placeholder="Business phone"></div>
+<div class="field"><label>ADDRESS</label><textarea id="bpAddress" rows="3" maxlength="500" placeholder="Street address"></textarea></div>
+<div class="field"><label>CITY</label><input id="bpCity" maxlength="100" placeholder="City"></div>
+<div class="field"><label>STATE</label><input id="bpState" maxlength="100" placeholder="State"></div>
+<div class="field"><label>COUNTRY</label><input id="bpCountry" maxlength="100" value="India"></div>
+<button class="btn" id="bpSave" type="submit">Save business profile</button><p id="bpMessage" class="muted" role="status" aria-live="polite"></p>
+</form></div></section>
 <section id="analytics" class="section"><div class="eyebrow">BUSINESS INTELLIGENCE</div><h1>Analytics</h1><p class="muted">Understand revenue, expenses and business activity.</p><div class="stats"><div class="card"><div class="label">REVENUE</div><div class="num">₹2.48L</div></div><div class="card"><div class="label">EXPENSES</div><div class="num">₹1.36L</div></div><div class="card"><div class="label">OPERATING BALANCE</div><div class="num">₹1.12L</div></div><div class="card"><div class="label">INVOICES ISSUED</div><div class="num">24</div></div></div><div class="card empty">Connect verified transactions to display live analytics.</div></section>
 <section id="billing" class="section"><div class="eyebrow">MEMBERSHIP</div><h1>Plans & billing</h1><p class="muted">Choose the level of support your business needs.</p><div class="plans" style="margin-top:20px"><div class="card"><h3>Essential</h3><div class="price">₹999</div><p class="muted">per month</p><p>Invoices<br>Basic reports</p><button class="btn alt" onclick="alert('Payment gateway integration is required.')">Choose plan</button></div><div class="card"><h3>Growth</h3><div class="price">₹2,000</div><p class="muted">per month</p><p>Invoices<br>Payroll<br>GST records</p><button class="btn" onclick="alert('Payment gateway integration is required.')">Choose plan</button></div><div class="card"><h3>Professional</h3><div class="price">₹5,000</div><p class="muted">per month</p><p>Advanced tools<br>AI document drafts</p><button class="btn alt" onclick="alert('Payment gateway integration is required.')">Choose plan</button></div><div class="card"><h3>Enterprise</h3><div class="price">₹10,000</div><p class="muted">per month</p><p>Complete workspace<br>Priority support</p><button class="btn alt" onclick="alert('Sales contact setup is required.')">Contact sales</button></div></div><div class="notice">Illustrative plans only. Payment processing and subscription activation are not connected yet.</div></section>
 <section id="support" class="section"><div class="eyebrow">CLIENT CARE</div><h1>Customer support</h1><p class="muted">Tell our team how we can help.</p><div class="card panel" style="max-width:600px"><div class="field"><label>SUBJECT</label><input placeholder="What do you need help with?"></div><div class="field"><label>MESSAGE</label><textarea rows="4" placeholder="Describe your question"></textarea></div><button class="btn" onclick="alert('Support submission will be enabled after Supabase integration.')">Submit request</button></div></section>
@@ -79,7 +95,32 @@ function go(p){document.querySelectorAll('.section').forEach(x=>x.classList.remo
    Never place a service_role or secret key in a browser file. */
 const LEDGERLY_SUPABASE_URL = "https://peqfupxeemsrvhlbpmcf.supabase.co";
 const LEDGERLY_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlcWZ1cHhlZW1zcnZobGJwbWNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MjcwOTYsImV4cCI6MjExNDAwMzA5Nn0.R5v-okqUvN2TasIXkCld_Dxh8ID00X4gSIPejGPxMQQ";
+
 const ledgerlyAuthClient = window.supabase.createClient(LEDGERLY_SUPABASE_URL, LEDGERLY_SUPABASE_ANON_KEY);
+let ledgerlyBusinessProfileId = null;
+const bpFields={company_name:"bpCompanyName",business_type:"bpBusinessType",gstin:"bpGstin",pan_number:"bpPan",email:"bpEmail",phone:"bpPhone",address:"bpAddress",city:"bpCity",state:"bpState",country:"bpCountry"};
+function bpMessage(message,error=false){const el=document.getElementById("bpMessage");if(el){el.textContent=message;el.style.color=error?"#e19b8f":"#8fbd9c";}}
+async function ledgerlyLoadBusinessProfile(user){
+ if(!user)return;bpMessage("Loading saved business details…");
+ const {data,error}=await ledgerlyAuthClient.from("business_profiles").select("id,company_name,business_type,gstin,pan_number,email,phone,address,city,state,country").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+ if(error){bpMessage("Could not load profile: "+error.message,true);return;}
+ const row=data?.[0];ledgerlyBusinessProfileId=row?.id||null;
+ if(row){Object.entries(bpFields).forEach(([col,id])=>{const el=document.getElementById(id);if(el)el.value=row[col]??"";});bpMessage("Your saved business profile is loaded.");}
+ else{document.getElementById("bpCountry").value="India";bpMessage("No business profile saved yet. Enter your details and save.");}
+}
+document.getElementById("businessProfileForm")?.addEventListener("submit",async event=>{
+ event.preventDefault();const {data:{user}}=await ledgerlyAuthClient.auth.getUser();if(!user){bpMessage("Please sign in again.",true);return;}
+ if(!document.getElementById("bpCompanyName").value.trim()){bpMessage("Company name is required.",true);return;}
+ const payload={owner_id:user.id};Object.entries(bpFields).forEach(([col,id])=>{const v=document.getElementById(id).value.trim();payload[col]=v||null;});
+ const button=document.getElementById("bpSave");button.disabled=true;bpMessage("Saving business profile…");
+ try{
+  let result;if(ledgerlyBusinessProfileId){result=await ledgerlyAuthClient.from("business_profiles").update(payload).eq("id",ledgerlyBusinessProfileId).eq("owner_id",user.id).select("id").single();}
+  else{result=await ledgerlyAuthClient.from("business_profiles").insert(payload).select("id").single();}
+  if(result.error)throw result.error;ledgerlyBusinessProfileId=result.data.id;bpMessage("Business profile saved successfully.");
+ }catch(error){bpMessage("Save failed: "+(error.message||"Please try again."),true);}
+ finally{button.disabled=false;}
+});
+
 let ledgerlyMode = "login";
 const la = id => document.getElementById(id);
 function ledgerlyMessage(message, error=false){la("ledgerlyMessage").textContent=message;la("ledgerlyMessage").className="auth-msg"+(error?" err":"");}
@@ -95,7 +136,7 @@ function ledgerlySetMode(){
  ledgerlyMessage("");
 }
 function ledgerlyShowWorkspace(user){
- document.body.classList.add("ledgerly-authenticated");
+ document.body.classList.add("ledgerly-authenticated");\n ledgerlyLoadBusinessProfile(user);
  la("ledgerlyAuth").style.display="none";
  document.querySelector(".app").style.display="flex";
  const topUser=document.querySelector(".top .user");
