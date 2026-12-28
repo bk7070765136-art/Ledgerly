@@ -1,9 +1,63 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151515"><title>Ledgerly | Business, Simplified</title>
 <style>
-:root{--bg:#111210;--panel:#1c1e1b;--gold:#c8a96a;--gold2:#e4cb98;--text:#f4f0e8;--muted:#aaa99f;--line:#37382f;--green:#8fbd9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.side{width:235px;background:#171815;border-right:1px solid var(--line);padding:24px 15px;flex-shrink:0}.brand{font-size:19px;font-weight:800;letter-spacing:1px;margin:0 8px 35px;display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border:1px solid var(--gold);border-radius:9px;color:var(--gold);display:grid;place-items:center;font:22px Georgia}.cap{font-size:10px;letter-spacing:2px;color:#77786e;margin:22px 10px 8px}.nav button{width:100%;border:0;background:none;color:#aaa99f;text-align:left;padding:11px;border-radius:8px;margin:2px 0}.nav button.active,.nav button:hover{background:#2b2b25;color:var(--gold2)}.note{border:1px solid #514832;background:#211f19;padding:13px;border-radius:9px;margin-top:32px;color:#c9c0ae;font-size:11px;line-height:1.6}.main{flex:1;min-width:0}.top{height:68px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 32px}.muted{color:var(--muted)}.user{display:flex;align-items:center;gap:9px;font-size:12px}.avatar{background:#393326;color:var(--gold2);border:1px solid #65573a;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}.content{max-width:1200px;margin:auto;padding:32px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}h1{font:500 34px Georgia;margin:9px 0}p{line-height:1.6}.btn{background:var(--gold);color:#171713;border:1px solid var(--gold);border-radius:7px;padding:11px 15px;font-weight:750}.btn.alt{background:transparent;color:var(--gold2)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:26px 0}.card{background:linear-gradient(145deg,#22241f,#1a1c19);border:1px solid var(--line);border-radius:11px;padding:18px}.label{font-size:10px;letter-spacing:1px;color:var(--muted)}.num{font:30px Georgia;margin:14px 0 5px}.green{font-size:11px;color:var(--green)}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}.ct{font:20px Georgia;margin:0 0 5px}.desc{font-size:11px;color:var(--muted);margin:0 0 16px}.activity{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding:13px 0}.ico{width:34px;height:34px;border:1px solid #62563d;border-radius:8px;color:var(--gold);display:grid;place-items:center}.act{flex:1}.act b{display:block;font-size:12px}.act small{color:var(--muted);font-size:10px}.pill{font-size:9px;color:var(--gold2);border:1px solid #66583d;padding:4px 7px;border-radius:20px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:#20221e;border:1px solid var(--line);color:var(--text);text-align:left;padding:12px;border-radius:8px}.quick button:hover{border-color:var(--gold)}.quick b{display:block;margin:7px 0 3px;font-size:12px}.quick small{color:var(--muted);font-size:10px}.section{display:none}.section.show{display:block}.panel{margin-top:20px}.empty{border:1px dashed #555044;border-radius:9px;text-align:center;padding:28px;color:var(--muted);line-height:2}.notice{background:#252218;border:1px solid #5a4d32;color:#d2c29e;padding:11px;border-radius:8px;font-size:11px;margin-top:15px;line-height:1.6}.table{width:100%;border-collapse:collapse;min-width:480px}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-size:10px;letter-spacing:1px}.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.price{font:28px Georgia;color:var(--gold2)}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:10px;color:var(--muted)}.field input,.field textarea,.field select{background:#141512;color:var(--text);border:1px solid #494a41;border-radius:7px;padding:11px}.modalback{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:15px}.modalback.open{display:flex}.modal{width:min(440px,100%);background:#20221e;border:1px solid #65573b;border-radius:12px;padding:21px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{background:#30312c;color:white;border:1px solid #555;border-radius:6px;padding:6px 10px}
+:root{--bg:#111210;--panel:#1c1e1b;--gold:#c8a96a;--gold2:#e4cb98;--text:#f4f0e8;--muted:#aaa99f;--line:#37382f;--green:#8fbd9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:none;min-height:100vh}.side{width:235px;background:#171815;border-right:1px solid var(--line);padding:24px 15px;flex-shrink:0}.brand{font-size:19px;font-weight:800;letter-spacing:1px;margin:0 8px 35px;display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border:1px solid var(--gold);border-radius:9px;color:var(--gold);display:grid;place-items:center;font:22px Georgia}.cap{font-size:10px;letter-spacing:2px;color:#77786e;margin:22px 10px 8px}.nav button{width:100%;border:0;background:none;color:#aaa99f;text-align:left;padding:11px;border-radius:8px;margin:2px 0}.nav button.active,.nav button:hover{background:#2b2b25;color:var(--gold2)}.note{border:1px solid #514832;background:#211f19;padding:13px;border-radius:9px;margin-top:32px;color:#c9c0ae;font-size:11px;line-height:1.6}.main{flex:1;min-width:0}.top{height:68px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 32px}.muted{color:var(--muted)}.user{display:flex;align-items:center;gap:9px;font-size:12px}.avatar{background:#393326;color:var(--gold2);border:1px solid #65573a;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}.content{max-width:1200px;margin:auto;padding:32px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}h1{font:500 34px Georgia;margin:9px 0}p{line-height:1.6}.btn{background:var(--gold);color:#171713;border:1px solid var(--gold);border-radius:7px;padding:11px 15px;font-weight:750}.btn.alt{background:transparent;color:var(--gold2)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:26px 0}.card{background:linear-gradient(145deg,#22241f,#1a1c19);border:1px solid var(--line);border-radius:11px;padding:18px}.label{font-size:10px;letter-spacing:1px;color:var(--muted)}.num{font:30px Georgia;margin:14px 0 5px}.green{font-size:11px;color:var(--green)}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}.ct{font:20px Georgia;margin:0 0 5px}.desc{font-size:11px;color:var(--muted);margin:0 0 16px}.activity{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding:13px 0}.ico{width:34px;height:34px;border:1px solid #62563d;border-radius:8px;color:var(--gold);display:grid;place-items:center}.act{flex:1}.act b{display:block;font-size:12px}.act small{color:var(--muted);font-size:10px}.pill{font-size:9px;color:var(--gold2);border:1px solid #66583d;padding:4px 7px;border-radius:20px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:#20221e;border:1px solid var(--line);color:var(--text);text-align:left;padding:12px;border-radius:8px}.quick button:hover{border-color:var(--gold)}.quick b{display:block;margin:7px 0 3px;font-size:12px}.quick small{color:var(--muted);font-size:10px}.section{display:none}.section.show{display:block}.panel{margin-top:20px}.empty{border:1px dashed #555044;border-radius:9px;text-align:center;padding:28px;color:var(--muted);line-height:2}.notice{background:#252218;border:1px solid #5a4d32;color:#d2c29e;padding:11px;border-radius:8px;font-size:11px;margin-top:15px;line-height:1.6}.table{width:100%;border-collapse:collapse;min-width:480px}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-size:10px;letter-spacing:1px}.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.price{font:28px Georgia;color:var(--gold2)}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:10px;color:var(--muted)}.field input,.field textarea,.field select{background:#141512;color:var(--text);border:1px solid #494a41;border-radius:7px;padding:11px}.modalback{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:15px}.modalback.open{display:flex}.modal{width:min(440px,100%);background:#20221e;border:1px solid #65573b;border-radius:12px;padding:21px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{background:#30312c;color:white;border:1px solid #555;border-radius:6px;padding:6px 10px}
 @media(max-width:850px){.side{width:200px}.stats,.plans{grid-template-columns:repeat(2,1fr)}.content{padding:23px}}
 @media(max-width:620px){.app{display:block}.side{width:100%;padding:12px;border:0;border-bottom:1px solid var(--line)}.brand{margin:0 5px 10px}.cap,.note{display:none}.nav{display:flex;overflow:auto;gap:3px}.nav button{white-space:nowrap;width:auto;font-size:11px;padding:9px}.top{height:52px;padding:0 14px}.content{padding:21px 13px}.heading{display:block}h1{font-size:28px}.heading .btn{margin-top:12px}.stats{gap:8px}.card{padding:13px}.num{font-size:24px}.grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}}
-</style></head><body><div class="app"><aside class="side"><div class="brand"><span class="logo">L</span> LEDGERLY</div><nav class="nav"><div class="cap">WORKSPACE</div><button class="active" data-page="overview">◫ Overview</button><button data-page="invoices">▤ Invoices</button><button data-page="payroll">♙ Payroll</button><button data-page="tax">◈ Tax & GST</button><button data-page="documents">▧ Legal studio</button><div class="cap">MANAGEMENT</div><button data-page="analytics">⌁ Analytics</button><button data-page="billing">◇ Plans & billing</button><button data-page="support">? Support</button></nav><div class="note"><span style="color:var(--gold)">✦ PRIVATE BUSINESS WORKSPACE</span><br>One considered place for finance, people and compliance workflows.</div></aside><main class="main"><header class="top"><span class="muted">LEDGERLY / <b id="crumb">Overview</b></span><span class="user"><span class="avatar">A</span> Acme Studio</span></header><div class="content">
+</style>
+<style>
+#ledgerlyAuth{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 10%,#28271f 0,transparent 38%),#111210}
+#ledgerlyAuth .auth-card{width:min(440px,100%);background:#1c1e1b;border:1px solid #494638;border-radius:16px;padding:28px;box-shadow:0 24px 80px #0007}
+#ledgerlyAuth .auth-brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:1.5px;font-size:18px}
+#ledgerlyAuth .auth-logo{width:36px;height:36px;border:1px solid var(--gold);border-radius:9px;color:var(--gold);display:grid;place-items:center;font:23px Georgia}
+#ledgerlyAuth .auth-eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800;margin-top:30px}
+#ledgerlyAuth h1{font:500 30px Georgia;margin:9px 0}
+#ledgerlyAuth p{color:var(--muted);line-height:1.6}
+#ledgerlyAuth .auth-field{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+#ledgerlyAuth .auth-field label{font-size:10px;letter-spacing:1px;color:var(--muted)}
+#ledgerlyAuth .auth-field input{background:#121310;border:1px solid #494a41;color:var(--text);border-radius:8px;padding:13px;outline:none;width:100%}
+#ledgerlyAuth .auth-field input:focus{border-color:var(--gold)}
+#ledgerlyAuth .auth-btn{width:100%;border:1px solid var(--gold);border-radius:8px;padding:13px;font-weight:800;margin-top:8px;background:var(--gold);color:#171713}
+#ledgerlyAuth .auth-btn.google{background:#f4f0e8;color:#1b1b18;border-color:#f4f0e8}
+#ledgerlyAuth .auth-sep{display:flex;align-items:center;gap:12px;color:#88897f;font-size:10px;margin:17px 0}
+#ledgerlyAuth .auth-sep:before,#ledgerlyAuth .auth-sep:after{content:"";height:1px;background:var(--line);flex:1}
+#ledgerlyAuth .auth-switch{border:0;background:none;color:var(--gold2);padding:13px 0 0}
+#ledgerlyAuth .auth-msg{font-size:12px;margin-top:13px;line-height:1.5;color:#8fbd9c}
+#ledgerlyAuth .auth-msg.err{color:#e19b8f}
+#ledgerlyAuth .auth-help{font-size:11px;color:#88897f;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
+#ledgerlyLogout{border:1px solid #514832;background:transparent;color:var(--gold2);padding:8px 12px;border-radius:7px;margin-left:12px}
+@media(max-width:560px){#ledgerlyAuth .auth-card{padding:22px}#ledgerlyAuth h1{font-size:27px}}
+</style>
+
+
+<style>
+/* Hard gate: workspace is invisible until Supabase confirms a session. */
+body:not(.ledgerly-authenticated) .app{display:none !important}
+body.ledgerly-authenticated #ledgerlyAuth{display:none !important}
+body.ledgerly-authenticated .app{display:flex !important}
+@media(max-width:620px){body.ledgerly-authenticated .app{display:block !important}}
+</style>
+</head><body>
+<div id="ledgerlyAuth">
+ <main class="auth-card">
+  <div class="auth-brand"><span class="auth-logo">L</span> LEDGERLY</div>
+  <div class="auth-eyebrow">PRIVATE BUSINESS WORKSPACE</div>
+  <h1 id="ledgerlyAuthTitle">Welcome back.</h1>
+  <p id="ledgerlyAuthSub">Sign in to continue to your business workspace.</p>
+  <button class="auth-btn google" id="ledgerlyGoogle" type="button">G &nbsp; Continue with Google</button>
+  <div class="auth-sep">OR CONTINUE WITH EMAIL</div>
+  <form id="ledgerlyAuthForm">
+   <div class="auth-field" id="ledgerlyNameField" hidden><label>FULL NAME</label><input id="ledgerlyFullName" autocomplete="name" placeholder="Your name"></div>
+   <div class="auth-field"><label>EMAIL ADDRESS</label><input id="ledgerlyEmail" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+   <div class="auth-field"><label>PASSWORD</label><input id="ledgerlyPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+   <button class="auth-btn" id="ledgerlySubmit" type="submit">Sign in</button>
+  </form>
+  <button class="auth-switch" id="ledgerlyForgot" type="button">Forgot password?</button><br>
+  <button class="auth-switch" id="ledgerlySwitch" type="button">New to Ledgerly? Create an account</button>
+  <div class="auth-msg" id="ledgerlyMessage" role="status"></div>
+  <div class="auth-help">Secure sign-in for your Ledgerly workspace. Confirm your email if asked.</div>
+ </main>
+</div>
+<div class="app"><aside class="side"><div class="brand"><span class="logo">L</span> LEDGERLY</div><nav class="nav"><div class="cap">WORKSPACE</div><button class="active" data-page="overview">◫ Overview</button><button data-page="invoices">▤ Invoices</button><button data-page="payroll">♙ Payroll</button><button data-page="tax">◈ Tax & GST</button><button data-page="documents">▧ Legal studio</button><div class="cap">MANAGEMENT</div><button data-page="analytics">⌁ Analytics</button><button data-page="billing">◇ Plans & billing</button><button data-page="support">? Support</button></nav><div class="note"><span style="color:var(--gold)">✦ PRIVATE BUSINESS WORKSPACE</span><br>One considered place for finance, people and compliance workflows.</div></aside><main class="main"><header class="top"><span class="muted">LEDGERLY / <b id="crumb">Overview</b></span><span class="user"><span class="avatar">A</span> Acme Studio</span></header><div class="content">
 <section id="overview" class="section show"><div class="heading"><div><div class="eyebrow">EXECUTIVE OVERVIEW</div><h1>Good morning, Acme.</h1><p class="muted">Your business at a glance. Thoughtfully organised, ready for what’s next.</p></div><button class="btn" onclick="openM('invoiceModal')">＋ Create invoice</button></div><div class="stats"><div class="card"><div class="label">MONTHLY REVENUE</div><div class="num">₹2,48,500</div><div class="green">↑ 12.8% versus last month</div></div><div class="card"><div class="label">OPEN INVOICES</div><div class="num" id="pending">08</div><div class="green">₹64,200 outstanding</div></div><div class="card"><div class="label">TEAM MEMBERS</div><div class="num">12</div><div class="green">Payroll workspace ready</div></div><div class="card"><div class="label">COMPLIANCE TASKS</div><div class="num">03</div><div class="green">Next review · 10 Jan</div></div></div><div class="grid"><div class="card"><h2 class="ct">Recent activity</h2><p class="desc">A considered view of what has changed.</p><div class="activity"><span class="ico">₹</span><div class="act"><b>Invoice INV-1048 created</b><small>Today · Acme Supplies</small></div><span class="pill">CREATED</span></div><div class="activity"><span class="ico">✓</span><div class="act"><b>November payroll prepared</b><small>Yesterday · 12 employees</small></div><span class="pill">READY</span></div><div class="activity"><span class="ico">▧</span><div class="act"><b>Service agreement draft saved</b><small>26 Dec · Legal studio</small></div><span class="pill">DRAFT</span></div></div><div class="card"><h2 class="ct">Quick actions</h2><p class="desc">Your most-used business tools.</p><div class="quick"><button onclick="openM('invoiceModal')">▤<b>New invoice</b><small>Prepare a bill</small></button><button onclick="go('payroll')">♙<b>Payroll</b><small>Salary records</small></button><button onclick="go('tax')">◈<b>GST workspace</b><small>Tax records</small></button><button onclick="go('documents')">▧<b>Legal studio</b><small>Document drafts</small></button></div></div></div><div class="notice">Preview environment · Sample figures are illustrative only. Connect and test Supabase before entering real business, employee, tax or payment information.</div></section>
 <section id="invoices" class="section"><div class="eyebrow">FINANCE</div><h1>Invoices</h1><p class="muted">Create, organise and track customer billing.</p><button class="btn" style="margin-top:15px" onclick="openM('invoiceModal')">＋ New invoice</button><div class="card panel" style="overflow:auto"><table class="table"><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="rows"><tr><td>INV-1048</td><td>Acme Supplies</td><td>28 Dec 2026</td><td>₹18,500</td><td><span class="pill">CREATED</span></td></tr><tr><td>INV-1047</td><td>Northstar Works</td><td>24 Dec 2026</td><td>₹32,000</td><td><span class="pill">PAID</span></td></tr></tbody></table></div></section>
 <section id="payroll" class="section"><div class="eyebrow">PEOPLE OPERATIONS</div><h1>Payroll & salary slips</h1><p class="muted">Manage employee pay information and prepare monthly salary records.</p><div class="card panel"><div class="empty">No employee records connected yet.<br><button class="btn" onclick="openM('employeeModal')">＋ Add employee</button></div></div></section>
@@ -18,4 +72,74 @@
 <div class="modalback" id="gstModal"><div class="modal"><div class="modalhead"><h2 class="ct">Add GST record</h2><button class="close" onclick="closeM('gstModal')">✕</button></div><div class="field"><label>GST PERIOD</label><input placeholder="e.g. Dec 2026"></div><div class="field"><label>TAXABLE AMOUNT</label><input type="number" placeholder="INR"></div><button class="btn" onclick="closeM('gstModal');alert('GST form UI ready; database connection comes next.')">Save record</button></div></div>
 <div class="modalback" id="docModal"><div class="modal"><div class="modalhead"><h2 class="ct">Create legal draft</h2><button class="close" onclick="closeM('docModal')">✕</button></div><div class="field"><label>DOCUMENT TYPE</label><select><option>Service agreement</option><option>Non-disclosure agreement</option><option>Employment offer</option></select></div><div class="field"><label>DOCUMENT TITLE</label><input placeholder="Enter document title"></div><button class="btn" onclick="closeM('docModal');alert('Document UI ready; AI connection comes next.')">Create draft</button></div></div>
 <script>
-function go(p){document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));document.getElementById(p).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=p[0].toUpperCase()+p.slice(1);scrollTo(0,0)}document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>go(x.dataset.page)));function openM(id){document.getElementById(id).classList.add('open')}function closeM(id){document.getElementById(id).classList.remove('open')}function addInvoice(){let c=document.getElementById('customer').value.trim(),n=document.getElementById('invno').value.trim(),a=Number(document.getElementById('amount').value);if(!c||!n||a<=0){alert('Enter customer, invoice number and valid amount.');return}let tr=document.createElement('tr');[n,c,new Date().toLocaleDateString('en-IN'),'₹'+a.toLocaleString('en-IN')].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.innerHTML='<span class="pill">DRAFT</span>';tr.appendChild(td);document.getElementById('rows').prepend(tr);document.getElementById('pending').textContent=String(Number(document.getElementById('pending').textContent)+1).padStart(2,'0');closeM('invoiceModal');alert('Draft added to this preview only; not saved to Supabase.')}</script></body></html>
+function go(p){document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));document.getElementById(p).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=p[0].toUpperCase()+p.slice(1);scrollTo(0,0)}document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>go(x.dataset.page)));function openM(id){document.getElementById(id).classList.add('open')}function closeM(id){document.getElementById(id).classList.remove('open')}function addInvoice(){let c=document.getElementById('customer').value.trim(),n=document.getElementById('invno').value.trim(),a=Number(document.getElementById('amount').value);if(!c||!n||a<=0){alert('Enter customer, invoice number and valid amount.');return}let tr=document.createElement('tr');[n,c,new Date().toLocaleDateString('en-IN'),'₹'+a.toLocaleString('en-IN')].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.innerHTML='<span class="pill">DRAFT</span>';tr.appendChild(td);document.getElementById('rows').prepend(tr);document.getElementById('pending').textContent=String(Number(document.getElementById('pending').textContent)+1).padStart(2,'0');closeM('invoiceModal');alert('Draft added to this preview only; not saved to Supabase.')}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Ledgerly authentication: use only Supabase anon/publishable key here.
+   Never place a service_role or secret key in a browser file. */
+const LEDGERLY_SUPABASE_URL = "https://peqfupxeemsrvhlbpmcf.supabase.co";
+const LEDGERLY_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlcWZ1cHhlZW1zcnZobGJwbWNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MjcwOTYsImV4cCI6MjExNDAwMzA5Nn0.R5v-okqUvN2TasIXkCld_Dxh8ID00X4gSIPejGPxMQQ";
+const ledgerlyAuthClient = window.supabase.createClient(LEDGERLY_SUPABASE_URL, LEDGERLY_SUPABASE_ANON_KEY);
+let ledgerlyMode = "login";
+const la = id => document.getElementById(id);
+function ledgerlyMessage(message, error=false){la("ledgerlyMessage").textContent=message;la("ledgerlyMessage").className="auth-msg"+(error?" err":"");}
+function ledgerlySetMode(){
+ const signup=ledgerlyMode==="signup";
+ la("ledgerlyAuthTitle").textContent=signup?"Create your account.":"Welcome back.";
+ la("ledgerlyAuthSub").textContent=signup?"Create secure access to your business workspace.":"Sign in to continue to your business workspace.";
+ la("ledgerlyNameField").hidden=!signup;la("ledgerlyFullName").required=signup;
+ la("ledgerlySubmit").textContent=signup?"Create account":"Sign in";
+ la("ledgerlySwitch").textContent=signup?"Already have an account? Sign in":"New to Ledgerly? Create an account";
+ la("ledgerlyForgot").style.display=signup?"none":"inline-block";
+ la("ledgerlyPassword").autocomplete=signup?"new-password":"current-password";
+ ledgerlyMessage("");
+}
+function ledgerlyShowWorkspace(user){
+ document.body.classList.add("ledgerly-authenticated");
+ la("ledgerlyAuth").style.display="none";
+ document.querySelector(".app").style.display="flex";
+ const topUser=document.querySelector(".top .user");
+ if(topUser){const display=user.user_metadata?.full_name||user.email||"Account";topUser.innerHTML="";const avatar=document.createElement("span");avatar.className="avatar";avatar.textContent=(display[0]||"U").toUpperCase();topUser.append(avatar,document.createTextNode(" "+display));}
+ if(!la("ledgerlyLogout")){
+  const b=document.createElement("button");b.id="ledgerlyLogout";b.type="button";b.textContent="Sign out";
+  b.addEventListener("click",async()=>{await ledgerlyAuthClient.auth.signOut();document.body.classList.remove("ledgerly-authenticated");location.reload();});
+  topUser?.appendChild(b);
+ }
+}
+async function ledgerlyCheckSession(){
+ const {data,error}=await ledgerlyAuthClient.auth.getSession();
+ if(!error&&data.session)ledgerlyShowWorkspace(data.session.user);
+}
+la("ledgerlyGoogle").addEventListener("click",async()=>{
+ ledgerlyMessage("Opening Google sign-in…");
+ const {error}=await ledgerlyAuthClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});
+ if(error)ledgerlyMessage(error.message,true);
+});
+la("ledgerlySwitch").addEventListener("click",()=>{ledgerlyMode=ledgerlyMode==="login"?"signup":"login";ledgerlySetMode();});
+la("ledgerlyForgot").addEventListener("click",async()=>{
+ const email=la("ledgerlyEmail").value.trim();
+ if(!email){ledgerlyMessage("Enter your email address first.",true);return;}
+ const {error}=await ledgerlyAuthClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+ ledgerlyMessage(error?error.message:"Password reset email requested. Check your inbox.",!!error);
+});
+la("ledgerlyAuthForm").addEventListener("submit",async e=>{
+ e.preventDefault();const email=la("ledgerlyEmail").value.trim(),password=la("ledgerlyPassword").value;
+ la("ledgerlySubmit").disabled=true;ledgerlyMessage("Please wait…");
+ try{
+  if(ledgerlyMode==="signup"){
+   const {data,error}=await ledgerlyAuthClient.auth.signUp({email,password,options:{data:{full_name:la("ledgerlyFullName").value.trim()},emailRedirectTo:window.location.origin+window.location.pathname}});
+   if(error)throw error;
+   if(data.session)ledgerlyShowWorkspace(data.user);
+   else ledgerlyMessage("Account created. Confirm your email, then return to sign in.");
+  }else{
+   const {data,error}=await ledgerlyAuthClient.auth.signInWithPassword({email,password});
+   if(error)throw error;ledgerlyShowWorkspace(data.user);
+  }
+ }catch(err){ledgerlyMessage(err.message||"Sign-in failed.",true);}
+ finally{la("ledgerlySubmit").disabled=false;}
+});
+ledgerlyAuthClient.auth.onAuthStateChange((event,session)=>{if(session)ledgerlyShowWorkspace(session.user);});
+ledgerlyCheckSession();
+</script>
+
+</body></html>
