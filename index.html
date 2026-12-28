@@ -5,27 +5,29 @@
 @media(max-width:620px){.app{display:block}.side{width:100%;padding:12px;border:0;border-bottom:1px solid var(--line)}.brand{margin:0 5px 10px}.cap,.note{display:none}.nav{display:flex;overflow:auto;gap:3px}.nav button{white-space:nowrap;width:auto;font-size:11px;padding:9px}.top{height:52px;padding:0 14px}.content{padding:21px 13px}.heading{display:block}h1{font-size:28px}.heading .btn{margin-top:12px}.stats{gap:8px}.card{padding:13px}.num{font-size:24px}.grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}}
 </style>
 <style>
-#ledgerlyAuth{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 10%,#28271f 0,transparent 38%),#111210}
-#ledgerlyAuth .auth-card{width:min(440px,100%);background:#1c1e1b;border:1px solid #494638;border-radius:16px;padding:28px;box-shadow:0 24px 80px #0007}
-#ledgerlyAuth .auth-brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:1.5px;font-size:18px}
-#ledgerlyAuth .auth-logo{width:36px;height:36px;border:1px solid var(--gold);border-radius:9px;color:var(--gold);display:grid;place-items:center;font:23px Georgia}
-#ledgerlyAuth .auth-eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800;margin-top:30px}
-#ledgerlyAuth h1{font:500 30px Georgia;margin:9px 0}
-#ledgerlyAuth p{color:var(--muted);line-height:1.6}
-#ledgerlyAuth .auth-field{display:flex;flex-direction:column;gap:7px;margin:14px 0}
-#ledgerlyAuth .auth-field label{font-size:10px;letter-spacing:1px;color:var(--muted)}
-#ledgerlyAuth .auth-field input{background:#121310;border:1px solid #494a41;color:var(--text);border-radius:8px;padding:13px;outline:none;width:100%}
+#ledgerlyAuth{min-height:100svh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(circle at 15% 10%,#28271f 0,transparent 38%),#111210}
+#ledgerlyAuth .auth-card{width:min(520px,100%);background:#1c1e1b;border:1px solid #494638;border-radius:18px;padding:34px;box-shadow:0 24px 80px #0007}
+#ledgerlyAuth .auth-brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:1.5px;font-size:20px}
+#ledgerlyAuth .auth-logo{width:42px;height:42px;border:1px solid var(--gold);border-radius:10px;color:var(--gold);display:grid;place-items:center;font:25px Georgia}
+#ledgerlyAuth .auth-eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800;margin-top:28px}
+#ledgerlyAuth h1{font:500 34px Georgia;margin:10px 0}
+#ledgerlyAuth p{color:var(--muted);line-height:1.6;font-size:14px}
+#ledgerlyAuth .auth-field{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+#ledgerlyAuth .auth-field label{font-size:11px;letter-spacing:1px;color:var(--muted)}
+#ledgerlyAuth .auth-field input{background:#121310;border:1px solid #494a41;color:var(--text);border-radius:9px;padding:15px 14px;outline:none;width:100%;min-height:50px;font-size:15px}
 #ledgerlyAuth .auth-field input:focus{border-color:var(--gold)}
-#ledgerlyAuth .auth-btn{width:100%;border:1px solid var(--gold);border-radius:8px;padding:13px;font-weight:800;margin-top:8px;background:var(--gold);color:#171713}
+#ledgerlyAuth .auth-btn{width:100%;border:1px solid var(--gold);border-radius:9px;padding:15px;font-size:15px;font-weight:800;margin-top:10px;background:var(--gold);color:#171713;min-height:50px}
+#ledgerlyAuth .auth-btn:disabled{opacity:.65;cursor:wait}
 #ledgerlyAuth .auth-btn.google{background:#f4f0e8;color:#1b1b18;border-color:#f4f0e8}
-#ledgerlyAuth .auth-sep{display:flex;align-items:center;gap:12px;color:#88897f;font-size:10px;margin:17px 0}
+#ledgerlyAuth .auth-sep{display:flex;align-items:center;gap:12px;color:#88897f;font-size:11px;margin:19px 0}
 #ledgerlyAuth .auth-sep:before,#ledgerlyAuth .auth-sep:after{content:"";height:1px;background:var(--line);flex:1}
-#ledgerlyAuth .auth-switch{border:0;background:none;color:var(--gold2);padding:13px 0 0}
-#ledgerlyAuth .auth-msg{font-size:12px;margin-top:13px;line-height:1.5;color:#8fbd9c}
+#ledgerlyAuth .auth-switch{border:0;background:none;color:var(--gold2);padding:12px 0 0;font-size:14px}
+#ledgerlyAuth .auth-msg{font-size:13px;margin-top:13px;line-height:1.5;color:#8fbd9c;overflow-wrap:anywhere}
 #ledgerlyAuth .auth-msg.err{color:#e19b8f}
-#ledgerlyAuth .auth-help{font-size:11px;color:#88897f;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
+#ledgerlyAuth .auth-help{font-size:12px;color:#88897f;margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
 #ledgerlyLogout{border:1px solid #514832;background:transparent;color:var(--gold2);padding:8px 12px;border-radius:7px;margin-left:12px}
-@media(max-width:560px){#ledgerlyAuth .auth-card{padding:22px}#ledgerlyAuth h1{font-size:27px}}
+@media(max-width:560px){#ledgerlyAuth{padding:20px 14px;align-items:center}#ledgerlyAuth .auth-card{width:100%;max-width:480px;padding:25px 21px;border-radius:16px}#ledgerlyAuth .auth-eyebrow{margin-top:23px}#ledgerlyAuth h1{font-size:30px}#ledgerlyAuth .auth-field input{min-height:52px;font-size:16px}}
+@media(max-width:360px){#ledgerlyAuth .auth-card{padding:21px 17px}#ledgerlyAuth h1{font-size:27px}}
 </style>
 
 
@@ -136,7 +138,8 @@ function ledgerlySetMode(){
  ledgerlyMessage("");
 }
 function ledgerlyShowWorkspace(user){
- document.body.classList.add("ledgerly-authenticated");\n ledgerlyLoadBusinessProfile(user);
+ document.body.classList.add("ledgerly-authenticated");
+ ledgerlyLoadBusinessProfile(user);
  la("ledgerlyAuth").style.display="none";
  document.querySelector(".app").style.display="flex";
  const topUser=document.querySelector(".top .user");
@@ -153,14 +156,14 @@ async function ledgerlyCheckSession(){
 }
 la("ledgerlyGoogle").addEventListener("click",async()=>{
  ledgerlyMessage("Opening Google sign-in…");
- const {error}=await ledgerlyAuthClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});
+ const {error}=await ledgerlyAuthClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:"https://bk7070765136-art.github.io/Ledgerly/"}});
  if(error)ledgerlyMessage(error.message,true);
 });
 la("ledgerlySwitch").addEventListener("click",()=>{ledgerlyMode=ledgerlyMode==="login"?"signup":"login";ledgerlySetMode();});
 la("ledgerlyForgot").addEventListener("click",async()=>{
  const email=la("ledgerlyEmail").value.trim();
  if(!email){ledgerlyMessage("Enter your email address first.",true);return;}
- const {error}=await ledgerlyAuthClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+ const {error}=await ledgerlyAuthClient.auth.resetPasswordForEmail(email,{redirectTo:"https://bk7070765136-art.github.io/Ledgerly/"});
  ledgerlyMessage(error?error.message:"Password reset email requested. Check your inbox.",!!error);
 });
 la("ledgerlyAuthForm").addEventListener("submit",async e=>{
