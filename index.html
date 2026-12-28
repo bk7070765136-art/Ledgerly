@@ -64,6 +64,12 @@ body.ledgerly-authenticated .app{display:flex !important}
 <section id="invoices" class="section"><div class="eyebrow">FINANCE</div><h1>Invoices</h1><p class="muted">Create, organise and track customer billing.</p><button class="btn" style="margin-top:15px" onclick="openM('invoiceModal')">＋ New invoice</button><div class="card panel" style="overflow:auto"><table class="table"><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="rows"><tr><td>INV-1048</td><td>Acme Supplies</td><td>28 Dec 2026</td><td>₹18,500</td><td><span class="pill">CREATED</span></td></tr><tr><td>INV-1047</td><td>Northstar Works</td><td>24 Dec 2026</td><td>₹32,000</td><td><span class="pill">PAID</span></td></tr></tbody></table></div></section>
 <section id="payroll" class="section"><div class="eyebrow">PEOPLE OPERATIONS</div><div class="heading"><div><h1>Employee management</h1><p class="muted">Manage employee details and monthly salary information.</p></div><button class="btn" onclick="ledgerlyOpenEmployee()">＋ Add employee</button></div><div class="heading panel"><div><h2 class="ct">Salary slips</h2><p class="desc">Create monthly salary records and print employee payslips.</p></div><button class="btn" type="button" onclick="ledgerlyOpenSalarySlip()">＋ Create salary slip</button></div>
 <div class="card panel"><p id="salarySlipMessage" class="muted" role="status">Load salary slips from your workspace.</p><div style="overflow:auto"><table class="table"><thead><tr><th>EMPLOYEE</th><th>EMPLOYEE ID</th><th>MONTH</th><th>NET SALARY</th><th>ACTION</th></tr></thead><tbody id="salarySlipRows"><tr><td colspan="5" class="muted">No salary slips loaded.</td></tr></tbody></table></div></div>
+<div class="heading panel"><div><h2 class="ct">Attendance & leave</h2><p class="desc">Record daily attendance, paid leave and unpaid leave.</p></div><button class="btn" type="button" onclick="ledgerlyLoadAttendance()">↻ Refresh</button></div>
+<div class="card panel">
+ <div class="field"><label>ATTENDANCE DATE</label><input id="attendanceDate" type="date"></div>
+ <p id="attendanceMessage" class="muted" role="status">Choose a date to load attendance.</p>
+ <div style="overflow:auto"><table class="table"><thead><tr><th>EMPLOYEE</th><th>EMPLOYEE ID</th><th>STATUS</th><th>NOTES</th><th>ACTION</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="5" class="muted">No attendance loaded.</td></tr></tbody></table></div>
+</div>
 <div class="card panel"><input id="employeeSearch" class="employee-search" type="search" placeholder="Search by employee name or employee ID…" autocomplete="off" aria-label="Search employees by name or ID"><p id="employeeMessage" class="muted" role="status" aria-live="polite">Loading employees…</p><div style="overflow:auto"><table class="table"><thead><tr><th>EMPLOYEE ID</th><th>EMPLOYEE</th><th>CONTACT</th><th>DESIGNATION</th><th>JOINED</th><th>MONTHLY SALARY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="employeeRows"><tr><td colspan="8" class="muted">Loading…</td></tr></tbody></table></div></div>
 </section>
 <section id="tax" class="section"><div class="eyebrow">COMPLIANCE</div><h1>Tax & GST</h1><p class="muted">Organise tax periods, GST records and preparation status.</p><div class="card panel"><div class="empty">Your GST workspace is ready for records.<br><button class="btn" onclick="openM('gstModal')">＋ Add GST record</button></div><div class="notice">This tool organises information and calculations. GST returns require review and filing through authorised processes.</div></div></section>
@@ -133,7 +139,7 @@ body.ledgerly-authenticated .app{display:flex !important}
 <div class="modalback" id="gstModal"><div class="modal"><div class="modalhead"><h2 class="ct">Add GST record</h2><button class="close" onclick="closeM('gstModal')">✕</button></div><div class="field"><label>GST PERIOD</label><input placeholder="e.g. Dec 2026"></div><div class="field"><label>TAXABLE AMOUNT</label><input type="number" placeholder="INR"></div><button class="btn" onclick="closeM('gstModal');alert('GST form UI ready; database connection comes next.')">Save record</button></div></div>
 <div class="modalback" id="docModal"><div class="modal"><div class="modalhead"><h2 class="ct">Create legal draft</h2><button class="close" onclick="closeM('docModal')">✕</button></div><div class="field"><label>DOCUMENT TYPE</label><select><option>Service agreement</option><option>Non-disclosure agreement</option><option>Employment offer</option></select></div><div class="field"><label>DOCUMENT TITLE</label><input placeholder="Enter document title"></div><button class="btn" onclick="closeM('docModal');alert('Document UI ready; AI connection comes next.')">Create draft</button></div></div>
 <script>
-function go(p){if(p==='payroll'&&typeof ledgerlyLoadEmployees==='function'){ledgerlyLoadEmployees().then(()=>ledgerlyLoadSalarySlips());}document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));document.getElementById(p).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=p[0].toUpperCase()+p.slice(1);scrollTo(0,0)}document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>go(x.dataset.page)));function openM(id){document.getElementById(id).classList.add('open')}function closeM(id){document.getElementById(id).classList.remove('open')}function addInvoice(){let c=document.getElementById('customer').value.trim(),n=document.getElementById('invno').value.trim(),a=Number(document.getElementById('amount').value);if(!c||!n||a<=0){alert('Enter customer, invoice number and valid amount.');return}let tr=document.createElement('tr');[n,c,new Date().toLocaleDateString('en-IN'),'₹'+a.toLocaleString('en-IN')].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.innerHTML='<span class="pill">DRAFT</span>';tr.appendChild(td);document.getElementById('rows').prepend(tr);document.getElementById('pending').textContent=String(Number(document.getElementById('pending').textContent)+1).padStart(2,'0');closeM('invoiceModal');alert('Draft added to this preview only; not saved to Supabase.')}</script>
+function go(p){if(p==='payroll'&&typeof ledgerlyLoadEmployees==='function'){ledgerlyLoadEmployees().then(()=>{ledgerlyLoadSalarySlips();const d=document.getElementById('attendanceDate');if(d&&!d.value)d.value=new Date().toISOString().slice(0,10);ledgerlyLoadAttendance();});}document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));document.getElementById(p).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=p[0].toUpperCase()+p.slice(1);scrollTo(0,0)}document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>go(x.dataset.page)));function openM(id){document.getElementById(id).classList.add('open')}function closeM(id){document.getElementById(id).classList.remove('open')}function addInvoice(){let c=document.getElementById('customer').value.trim(),n=document.getElementById('invno').value.trim(),a=Number(document.getElementById('amount').value);if(!c||!n||a<=0){alert('Enter customer, invoice number and valid amount.');return}let tr=document.createElement('tr');[n,c,new Date().toLocaleDateString('en-IN'),'₹'+a.toLocaleString('en-IN')].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});let td=document.createElement('td');td.innerHTML='<span class="pill">DRAFT</span>';tr.appendChild(td);document.getElementById('rows').prepend(tr);document.getElementById('pending').textContent=String(Number(document.getElementById('pending').textContent)+1).padStart(2,'0');closeM('invoiceModal');alert('Draft added to this preview only; not saved to Supabase.')}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Ledgerly authentication: use only Supabase anon/publishable key here.
@@ -181,6 +187,43 @@ document.getElementById("businessProfileForm")?.addEventListener("submit",async 
 
 
 // Employee management: records are scoped to the signed-in user's business profile.
+let ledgerlyAttendanceRecords=[];
+function attendanceMessage(message,error=false){const el=document.getElementById('attendanceMessage');if(el){el.textContent=message;el.style.color=error?'#e19b8f':'#aaa99f';}}
+function ledgerlyRenderAttendance(){
+ const body=document.getElementById('attendanceRows');if(!body)return;body.replaceChildren();
+ if(!ledgerlyEmployees.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Add employees before recording attendance.';tr.append(td);body.append(tr);return;}
+ ledgerlyEmployees.forEach(emp=>{
+  const existing=ledgerlyAttendanceRecords.find(r=>r.employee_id===emp.id);
+  const tr=document.createElement('tr');
+  const name=document.createElement('td');name.textContent=emp.employee_name;tr.append(name);
+  const code=document.createElement('td');code.textContent=emp.employee_code||'—';tr.append(code);
+  const statusCell=document.createElement('td'),select=document.createElement('select');select.className='employee-search';select.style.minWidth='125px';
+  [['present','Present'],['absent','Absent'],['half_day','Half day'],['paid_leave','Paid leave'],['unpaid_leave','Unpaid leave']].forEach(([v,l])=>select.add(new Option(l,v)));
+  select.value=existing?.status||'present';statusCell.append(select);tr.append(statusCell);
+  const notesCell=document.createElement('td'),notes=document.createElement('input');notes.className='employee-search';notes.placeholder='Optional note';notes.value=existing?.notes||'';notesCell.append(notes);tr.append(notesCell);
+  const action=document.createElement('td'),save=document.createElement('button');save.className='btn alt';save.type='button';save.textContent='Save';
+  save.addEventListener('click',()=>ledgerlySaveAttendance(emp,select.value,notes.value,save));action.append(save);tr.append(action);body.append(tr);
+ });
+}
+async function ledgerlyLoadAttendance(){
+ try{
+  if(!ledgerlyEmployeeBusinessId){const {data:{user}}=await ledgerlyAuthClient.auth.getUser();if(!user)throw new Error('Please sign in again.');ledgerlyEmployeeBusinessId=await ledgerlyGetEmployeeBusinessId(user);}
+  if(!ledgerlyEmployeeBusinessId){attendanceMessage('Save your Business Profile first.',true);return;}
+  const date=document.getElementById('attendanceDate').value;if(!date){attendanceMessage('Choose an attendance date.',true);return;}
+  const {data,error}=await ledgerlyAuthClient.from('employee_attendance').select('id,business_id,employee_id,attendance_date,status,notes').eq('business_id',ledgerlyEmployeeBusinessId).eq('attendance_date',date);
+  if(error)throw error;ledgerlyAttendanceRecords=data||[];ledgerlyRenderAttendance();attendanceMessage(`${ledgerlyAttendanceRecords.length} saved attendance record(s) for ${date}.`);
+ }catch(err){attendanceMessage('Could not load attendance: '+(err.message||'Please try again.'),true);}
+}
+async function ledgerlySaveAttendance(emp,status,notes,button){
+ try{
+  button.disabled=true;const date=document.getElementById('attendanceDate').value;if(!date)throw new Error('Choose an attendance date.');
+  if(!ledgerlyEmployeeBusinessId)throw new Error('Business profile not found.');
+  const payload={business_id:ledgerlyEmployeeBusinessId,employee_id:emp.id,attendance_date:date,status,notes:notes.trim()||null};
+  const {error}=await ledgerlyAuthClient.from('employee_attendance').upsert(payload,{onConflict:'employee_id,attendance_date'});
+  if(error)throw error;attendanceMessage(`Saved ${emp.employee_name}: ${status.replace('_',' ')} on ${date}.`);await ledgerlyLoadAttendance();
+ }catch(err){attendanceMessage('Save failed: '+(err.message||'Please try again.'),true);}finally{button.disabled=false;}
+}
+document.getElementById('attendanceDate')?.addEventListener('change',ledgerlyLoadAttendance);
 let ledgerlyEmployeeBusinessId = null;
 let ledgerlyEmployees = [];
 function employeeMessage(message,error=false){const el=document.getElementById('employeeMessage');if(el){el.textContent=message;el.style.color=error?'#e19b8f':'#aaa99f';}}
