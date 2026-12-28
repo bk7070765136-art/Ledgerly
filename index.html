@@ -95,10 +95,38 @@ body.ledgerly-authenticated .app{display:flex !important}
 <div class="field"><label>EMPLOYEE ID</label><input id="salaryEmployeeCode" readonly placeholder="Auto-filled"></div>
 <div class="field"><label>DESIGNATION</label><input id="salaryEmployeeDesignation" readonly placeholder="Auto-filled"></div>
 <div class="field"><label>SALARY MONTH *</label><input id="salaryMonth" type="month" required></div>
+<h3 class="ct">Earnings</h3>
 <div class="field"><label>BASIC SALARY (INR) *</label><input id="salaryBasic" type="number" min="0" step="0.01" required value="0"></div>
-<div class="field"><label>ALLOWANCES (INR)</label><input id="salaryAllowances" type="number" min="0" step="0.01" value="0"></div>
-<div class="field"><label>DEDUCTIONS (INR)</label><input id="salaryDeductions" type="number" min="0" step="0.01" value="0"></div>
-<div class="card" style="margin:12px 0"><div class="label">NET SALARY</div><div class="num" id="salaryNetPreview">₹0.00</div></div>
+<div class="field"><label>HRA</label><input id="salaryHra" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>DA</label><input id="salaryDa" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>OVERTIME</label><input id="salaryOvertime" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>BONUS</label><input id="salaryBonus" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>OTHER ALLOWANCES</label><input id="salaryOtherAllowances" type="number" min="0" step="0.01" value="0"></div>
+<h3 class="ct">Statutory contributions</h3>
+<div class="field"><label>PF MODE</label><select id="pfMode"><option value="auto">Automatic calculation</option><option value="manual">Manual amount override</option><option value="off">Not applicable</option></select></div>
+<div class="field"><label>PF WAGE (BASIC + DA BY DEFAULT)</label><input id="pfWage" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>PF RATE (%)</label><input id="pfRate" type="number" min="0" max="100" step="0.01" value="12"></div>
+<div class="field"><label>PF WAGE CEILING (INR)</label><input id="pfCeiling" type="number" min="0" step="0.01" value="25000"></div>
+<div class="field"><label>EMPLOYEE PF AMOUNT (MANUAL MODE)</label><input id="employeePfManual" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>EMPLOYER PF RATE (%)</label><input id="employerPfRate" type="number" min="0" max="100" step="0.01" value="12"></div>
+<div class="field"><label>EMPLOYER PF AMOUNT (MANUAL MODE)</label><input id="employerPfManual" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>ESI MODE</label><select id="esiMode"><option value="auto">Automatic calculation</option><option value="manual">Manual amount override</option><option value="off">Not applicable</option></select></div>
+<div class="field"><label>ESI ELIGIBLE?</label><select id="esiEligible"><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="field"><label>ESI WAGE CEILING (INR)</label><input id="esiCeiling" type="number" min="0" step="0.01" value="21000"></div>
+<div class="field"><label>EMPLOYEE ESI RATE (%)</label><input id="esiRate" type="number" min="0" max="100" step="0.01" value="0.75"></div>
+<div class="field"><label>EMPLOYEE ESI AMOUNT (MANUAL MODE)</label><input id="employeeEsiManual" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>EMPLOYER ESI RATE (%)</label><input id="employerEsiRate" type="number" min="0" max="100" step="0.01" value="3.25"></div>
+<div class="field"><label>EMPLOYER ESI AMOUNT (MANUAL MODE)</label><input id="employerEsiManual" type="number" min="0" step="0.01" value="0"></div>
+<h3 class="ct">Other deductions</h3>
+<div class="field"><label>PROFESSIONAL TAX</label><input id="salaryProfessionalTax" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>TDS / INCOME TAX</label><input id="salaryTds" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>SALARY ADVANCE</label><input id="salaryAdvance" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>MEDICAL DEDUCTION</label><input id="salaryMedical" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>RATION DEDUCTION</label><input id="salaryRation" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>LOAN DEDUCTION</label><input id="salaryLoan" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>OTHER DEDUCTIONS</label><input id="salaryOtherDeductions" type="number" min="0" step="0.01" value="0"></div>
+<div class="card" style="margin:12px 0"><div class="label">GROSS EARNINGS</div><div id="salaryGrossPreview" class="num">₹0.00</div><div class="label">TOTAL EMPLOYEE DEDUCTIONS</div><div id="salaryDeductionPreview" class="num">₹0.00</div><div class="label">NET TAKE-HOME SALARY</div><div id="salaryNetPreview" class="num">₹0.00</div><p id="salaryEmployerCostPreview" class="muted">Employer contributions: ₹0.00 (not deducted from employee net)</p></div>
+<p class="notice">Automatic PF/ESI uses the rates and wage limits shown above as configurable defaults. Confirm employee coverage, wage definition, contribution period, state tax and current statutory rules before issuing payroll. Professional Tax and TDS are entered manually.</p>
 <p id="salarySlipFormMessage" class="muted" role="status"></p>
 <button class="btn" id="salarySlipSave" type="submit">Save & generate PDF</button>
 </form></div>
@@ -210,16 +238,43 @@ async function ledgerlyDeleteEmployee(emp){
 let ledgerlySalarySlips = [];
 function salaryMoney(value){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2}).format(Number(value||0));}
 function salarySlipFormMessage(message,error=false){const el=document.getElementById('salarySlipFormMessage');if(el){el.textContent=message;el.style.color=error?'#e19b8f':'#8fbd9c';}}
-function salarySlipNet(){const b=Number(document.getElementById('salaryBasic')?.value||0),a=Number(document.getElementById('salaryAllowances')?.value||0),d=Number(document.getElementById('salaryDeductions')?.value||0);return Math.max(0,b+a-d);}
-function salarySlipUpdatePreview(){const el=document.getElementById('salaryNetPreview');if(el)el.textContent=salaryMoney(salarySlipNet());}
-['salaryBasic','salaryAllowances','salaryDeductions'].forEach(id=>document.getElementById(id)?.addEventListener('input',salarySlipUpdatePreview));
-document.getElementById('salaryEmployee')?.addEventListener('change',e=>{
- const emp=ledgerlyEmployees.find(x=>x.id===e.target.value);
- document.getElementById('salaryEmployeeCode').value=emp?.employee_code||'';
- document.getElementById('salaryEmployeeDesignation').value=emp?.designation||'';
- document.getElementById('salaryBasic').value=emp?.monthly_salary??0;
+const salaryInputIds=['salaryBasic','salaryHra','salaryDa','salaryOvertime','salaryBonus','salaryOtherAllowances','pfWage','pfRate','pfCeiling','employeePfManual','employerPfRate','employerPfManual','esiCeiling','esiRate','employeeEsiManual','employerEsiRate','employerEsiManual','salaryProfessionalTax','salaryTds','salaryAdvance','salaryMedical','salaryRation','salaryLoan','salaryOtherDeductions'];
+function salaryVal(id){return Math.max(0,Number(document.getElementById(id)?.value||0));}
+function salarySlipCalculate(){
+ const basic=salaryVal('salaryBasic'),hra=salaryVal('salaryHra'),da=salaryVal('salaryDa'),ot=salaryVal('salaryOvertime'),bonus=salaryVal('salaryBonus'),other=salaryVal('salaryOtherAllowances');
+ const gross=basic+hra+da+ot+bonus+other;
+ const month=document.getElementById('salaryMonth')?.value||'';
+ const pfMode=document.getElementById('pfMode')?.value||'auto';
+ const pfWage=Number(document.getElementById('pfWage')?.value||basic+da);
+ const ceiling=salaryVal('pfCeiling');
+ const pfBase=month>='2026-10'?Math.min(pfWage,ceiling):Math.min(pfWage,ceiling||15000);
+ const employeePf=pfMode==='off'?0:pfMode==='manual'?salaryVal('employeePfManual'):pfBase*salaryVal('pfRate')/100;
+ const employerPf=pfMode==='off'?0:pfMode==='manual'?salaryVal('employerPfManual'):pfBase*salaryVal('employerPfRate')/100;
+ const esiMode=document.getElementById('esiMode')?.value||'auto',esiEligible=document.getElementById('esiEligible')?.value==='yes',esiCeiling=salaryVal('esiCeiling');
+ const esiBase=gross;
+ const esiApplies=esiEligible&&esiBase<=esiCeiling;
+ const employeeEsi=esiMode==='off'?0:esiMode==='manual'?salaryVal('employeeEsiManual'):(esiApplies?esiBase*salaryVal('esiRate')/100:0);
+ const employerEsi=esiMode==='off'?0:esiMode==='manual'?salaryVal('employerEsiManual'):(esiApplies?esiBase*salaryVal('employerEsiRate')/100:0);
+ const deductions={employee_pf:employeePf,employee_esi:employeeEsi,professional_tax:salaryVal('salaryProfessionalTax'),tds:salaryVal('salaryTds'),advance_deduction:salaryVal('salaryAdvance'),medical_deduction:salaryVal('salaryMedical'),ration_deduction:salaryVal('salaryRation'),loan_deduction:salaryVal('salaryLoan'),other_deductions:salaryVal('salaryOtherDeductions')};
+ const totalDeductions=Object.values(deductions).reduce((x,y)=>x+y,0);
+ const net=gross-totalDeductions;
+ const earnings={basic_salary:basic,hra,da,overtime:ot,bonus,other_allowances:other};
+ return {gross,net,totalDeductions,employeePf,employerPf,employeeEsi,employerEsi,deductions,earnings,employerCost:employerPf+employerEsi,pfMode,esiMode,pfWage,esiWage:esiBase};
+}
+function salarySlipUpdatePreview(){
+ const c=salarySlipCalculate();
+ document.getElementById('salaryGrossPreview').textContent=salaryMoney(c.gross);
+ document.getElementById('salaryDeductionPreview').textContent=salaryMoney(c.totalDeductions);
+ document.getElementById('salaryNetPreview').textContent=salaryMoney(c.net);
+ document.getElementById('salaryEmployerCostPreview').textContent='Employer PF + ESI: '+salaryMoney(c.employerCost)+' (not deducted from employee net)';
+}
+salaryInputIds.forEach(id=>document.getElementById(id)?.addEventListener('input',salarySlipUpdatePreview));
+document.getElementById('salaryMonth')?.addEventListener('change',()=>{
+ const m=document.getElementById('salaryMonth').value;
+ document.getElementById('pfCeiling').value=(m>='2026-10'?'25000':'15000');
  salarySlipUpdatePreview();
 });
+['pfMode','esiMode','esiEligible'].forEach(id=>document.getElementById(id)?.addEventListener('change',salarySlipUpdatePreview));
 function ledgerlyOpenSalarySlip(){
  const select=document.getElementById('salaryEmployee');select.replaceChildren(new Option('Choose employee',''));
  ledgerlyEmployees.filter(e=>(e.status||'Active').toLowerCase()==='active').forEach(e=>select.add(new Option(`${e.employee_name} (${e.employee_code||'No ID'})`,e.id)));
@@ -227,7 +282,8 @@ function ledgerlyOpenSalarySlip(){
  document.getElementById('salaryEmployeeCode').value='';
  document.getElementById('salaryEmployeeDesignation').value='';
  document.getElementById('salaryMonth').value=new Date().toISOString().slice(0,7);
- document.getElementById('salaryBasic').value='0';document.getElementById('salaryAllowances').value='0';document.getElementById('salaryDeductions').value='0';
+ document.getElementById('salaryBasic').value='0';document.getElementById('salaryHra').value='0';document.getElementById('salaryDa').value='0';document.getElementById('salaryOvertime').value='0';document.getElementById('salaryBonus').value='0';document.getElementById('salaryOtherAllowances').value='0';document.getElementById('pfWage').value='0';document.getElementById('pfMode').value='auto';document.getElementById('esiMode').value='auto';document.getElementById('esiEligible').value='yes';
+ ['employeePfManual','employerPfManual','employeeEsiManual','employerEsiManual','salaryProfessionalTax','salaryTds','salaryAdvance','salaryMedical','salaryRation','salaryLoan','salaryOtherDeductions'].forEach(id=>document.getElementById(id).value='0');
  salarySlipUpdatePreview();salarySlipFormMessage('');
  if(!ledgerlyEmployees.length){alert('Add an employee first.');return;}
  openM('salarySlipModal');
@@ -236,7 +292,7 @@ function ledgerlySalarySlipPrint(slip,employee,profile){
  const month=new Date(`${slip.salary_month}T00:00:00`).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print or save the PDF.');return;}
- w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Salary Slip - ${esc(employee.employee_name)}</title><style>body{font:14px Arial,sans-serif;color:#222;padding:35px;max-width:760px;margin:auto}h1{margin-bottom:4px}small{color:#666}.meta,.totals{margin:24px 0;padding:14px;background:#f5f5f5}.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ddd}.net{font-size:20px;font-weight:bold}.foot{margin-top:45px;color:#666;font-size:11px}@media print{button{display:none}}</style></head><body><h1>${esc(profile?.company_name||'Company')}</h1><small>${esc([profile?.address,profile?.city,profile?.state,profile?.country].filter(Boolean).join(', '))}</small><h2>Salary Slip</h2><div class="meta"><div class="row"><b>Employee</b><span>${esc(employee.employee_name)}</span></div><div class="row"><b>Employee ID</b><span>${esc(employee.employee_code)}</span></div><div class="row"><b>Designation</b><span>${esc(employee.designation||'—')}</span></div><div class="row"><b>Salary month</b><span>${esc(month)}</span></div></div><h3>Earnings & deductions</h3><div class="row"><span>Basic salary</span><b>${salaryMoney(slip.basic_salary)}</b></div><div class="row"><span>Allowances</span><b>${salaryMoney(slip.allowances)}</b></div><div class="row"><span>Deductions</span><b>− ${salaryMoney(slip.deductions)}</b></div><div class="totals row net"><span>Net salary</span><span>${salaryMoney(slip.net_salary)}</span></div><p class="foot">This salary slip was generated by the company workspace. Verify statutory deductions and payroll compliance before issuing.</p><script>window.onload=()=>window.print()<\/script></body></html>`);
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Salary Slip - ${esc(employee.employee_name)}</title><style>body{font:14px Arial,sans-serif;color:#222;padding:35px;max-width:760px;margin:auto}h1{margin-bottom:4px}small{color:#666}.meta,.totals{margin:24px 0;padding:14px;background:#f5f5f5}.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ddd}.net{font-size:20px;font-weight:bold}.foot{margin-top:45px;color:#666;font-size:11px}@media print{button{display:none}}</style></head><body><h1>${esc(profile?.company_name||'Company')}</h1><small>${esc([profile?.address,profile?.city,profile?.state,profile?.country].filter(Boolean).join(', '))}</small><h2>Salary Slip</h2><div class="meta"><div class="row"><b>Employee</b><span>${esc(employee.employee_name)}</span></div><div class="row"><b>Employee ID</b><span>${esc(employee.employee_code)}</span></div><div class="row"><b>Designation</b><span>${esc(employee.designation||'—')}</span></div><div class="row"><b>Salary month</b><span>${esc(month)}</span></div></div><h3>Earnings & deductions</h3><div class="row"><span>Basic salary</span><b>${salaryMoney(slip.basic_salary)}</b></div><div class="row"><span>Allowances / overtime / bonus</span><b>${salaryMoney(slip.allowances)}</b></div><div class="row"><span>Employee PF</span><b>− ${salaryMoney(slip.employee_pf)}</b></div><div class="row"><span>Employee ESI</span><b>− ${salaryMoney(slip.employee_esi)}</b></div><div class="row"><span>Professional Tax</span><b>− ${salaryMoney(slip.professional_tax)}</b></div><div class="row"><span>TDS / Income Tax</span><b>− ${salaryMoney(slip.tds)}</b></div><div class="row"><span>Salary Advance</span><b>− ${salaryMoney(slip.advance_deduction)}</b></div><div class="row"><span>Medical Deduction</span><b>− ${salaryMoney(slip.medical_deduction)}</b></div><div class="row"><span>Ration Deduction</span><b>− ${salaryMoney(slip.ration_deduction)}</b></div><div class="row"><span>Loan Deduction</span><b>− ${salaryMoney(slip.loan_deduction)}</b></div><div class="row"><span>Other Deductions</span><b>− ${salaryMoney(slip.other_deductions)}</b></div><div class="row"><span>Employer PF (company contribution)</span><b>${salaryMoney(slip.employer_pf)}</b></div><div class="row"><span>Employer ESI (company contribution)</span><b>${salaryMoney(slip.employer_esi)}</b></div><div class="totals row net"><span>Net salary</span><span>${salaryMoney(slip.net_salary)}</span></div><p class="foot">This salary slip was generated by the company workspace. Verify statutory deductions and payroll compliance before issuing.</p><script>window.onload=()=>window.print()<\/script></body></html>`);
  w.document.close();
 }
 async function ledgerlyLoadSalarySlips(){
@@ -266,10 +322,9 @@ document.getElementById('salarySlipForm')?.addEventListener('submit',async e=>{
   const employee=ledgerlyEmployees.find(x=>x.id===document.getElementById('salaryEmployee').value);if(!employee)throw new Error('Choose an employee.');
   const businessId=ledgerlyEmployeeBusinessId||await ledgerlyGetEmployeeBusinessId(user);if(!businessId)throw new Error('Save your Business Profile first.');
   const month=document.getElementById('salaryMonth').value;if(!month)throw new Error('Choose the salary month.');
-  const basic=Number(document.getElementById('salaryBasic').value),allowances=Number(document.getElementById('salaryAllowances').value||0),deductions=Number(document.getElementById('salaryDeductions').value||0);
-  if([basic,allowances,deductions].some(v=>!Number.isFinite(v)||v<0))throw new Error('Salary values must be zero or greater.');
-  const net=basic+allowances-deductions;if(net<0)throw new Error('Deductions cannot exceed total earnings.');
-  const slip={business_id:businessId,employee_id:employee.id,salary_month:`${month}-01`,basic_salary:basic,allowances,deductions,net_salary:net,document_url:null};
+  const calc=salarySlipCalculate();if(calc.net<0)throw new Error('Total deductions cannot exceed gross earnings.');
+  const allAmounts=[...Object.values(calc.earnings),...Object.values(calc.deductions),calc.employerPf,calc.employerEsi];if(allAmounts.some(v=>!Number.isFinite(v)||v<0))throw new Error('All salary values must be valid non-negative numbers.');
+  const slip={business_id:businessId,employee_id:employee.id,salary_month:`${month}-01`,basic_salary:calc.earnings.basic_salary,allowances:calc.earnings.hra+calc.earnings.da+calc.earnings.overtime+calc.earnings.bonus+calc.earnings.other_allowances,deductions:calc.totalDeductions,net_salary:calc.net,gross_salary:calc.gross,employee_pf:calc.employeePf,employer_pf:calc.employerPf,employee_esi:calc.employeeEsi,employer_esi:calc.employerEsi,professional_tax:calc.deductions.professional_tax,tds:calc.deductions.tds,advance_deduction:calc.deductions.advance_deduction,medical_deduction:calc.deductions.medical_deduction,ration_deduction:calc.deductions.ration_deduction,loan_deduction:calc.deductions.loan_deduction,other_deductions:calc.deductions.other_deductions,earnings_breakdown:calc.earnings,deductions_breakdown:calc.deductions,pf_calculation_mode:calc.pfMode,esi_calculation_mode:calc.esiMode,document_url:null};
   const {data,error}=await ledgerlyAuthClient.from('salary_slips').insert(slip).select('id,business_id,employee_id,salary_month,basic_salary,allowances,deductions,net_salary,document_url,created_at').single();
   if(error){if(error.code==='23505')throw new Error('A salary slip already exists for this employee and month.');throw error;}
   window.ledgerlyCurrentBusinessProfile=window.ledgerlyCurrentBusinessProfile||{};
