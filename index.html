@@ -646,48 +646,134 @@ setTimeout(async()=>{try{const {data:{session}}=await ledgerlyAuthClient.auth.ge
 
 
 
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
 <div class="modalback" id="ledgerlyPaymentModal" style="z-index:2000">
- <div class="modal" style="width:min(560px,100%);height:min(760px,92vh);display:flex;flex-direction:column">
-  <div class="modalhead"><h2 class="ct">Secure payment</h2><button class="close" type="button" onclick="ledgerlyClosePayment()">Close</button></div>
-  <p class="muted" id="ledgerlyPaymentOrder" style="font-size:12px">Complete your payment in the secure CCAvenue checkout.</p>
-  <iframe id="ledgerlyPaymentFrame" title="CCAvenue secure payment" src="about:blank" style="width:100%;flex:1;min-height:500px;border:0;background:white;border-radius:8px"></iframe>
-  <p class="muted" style="font-size:11px">Do not close this window until CCAvenue displays the payment result. After returning, refresh Ledgerly to see the verified subscription.</p>
- </div>
+  <div class="modal" style="width:min(460px,100%)">
+    <div class="modalhead">
+      <h2 class="ct">Secure payment</h2>
+      <button class="close" type="button" onclick="ledgerlyClosePayment()">Close</button>
+    </div>
+    <p class="muted" id="ledgerlyPaymentMessage">
+  Preparing secure Razorpay checkout...
+    </p>
+  </div>
 </div>
+
 <script>
 async function ledgerlyStartPayment(planKey, button) {
   const message = document.getElementById("ledgerlyPaymentMessage");
   const original = button.textContent;
+
   try {
     button.disabled = true;
-    button.textContent = "Connecting…";
-    message.textContent = "Creating a secure payment order…";
+    button.textContent = "Connecting...";
+    message.textContent = "Creating secure payment order...";
+
     const { data: sessionData, error: sessionError } =
       await ledgerlyAuthClient.auth.getSession();
-    const token = sessionData?.session?.access_token;
-    if (sessionError || !token) throw new Error("Please sign in again before payment.");
 
-    const response = await fetch(
-      LEDGERLY_SUPABASE_URL + "/functions/v1/ccavenue-payment",
+    const token = sessionData?.session?.access_token;
+
+    if (sessionError || !token) {
+      throw new Error("Please sign in again before payment.");
+    }
+
+    const headers = {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token,
+      "apikey": LEDGERLY_SUPABASE_ANON_KEY
+    };
+
+    const orderResponse = await fetch(
+      LEDGERLY_SUPABASE_URL + "/functions/v1/razorpay-create-order",
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token,
-          "apikey": LEDGERLY_SUPABASE_ANON_KEY
-        },
+        headers,
         body: JSON.stringify({ plan_key: planKey })
       }
     );
-    const result = await response.json();
-    if (!response.ok || !result.success || !result.iframe_url) {
-      throw new Error(result.error || "Payment could not be started.");
+
+    const order = await orderResponse.json();
+
+    if (!orderResponse.ok || !order.success || !order.order_id || !order.key_id) {
+      throw new Error(order.error || "Unable to create payment order.");
     }
+
     document.getElementById("ledgerlyPaymentOrder").textContent =
-      "Order: " + result.order_id + " · ₹" + Number(result.amount).toLocaleString("en-IN") + " · Annual";
-    document.getElementById("ledgerlyPaymentFrame").src = result.iframe_url;
+      "Order: " + order.order_id + " · Annual subscription";
+
     document.getElementById("ledgerlyPaymentModal").classList.add("open");
-    message.textContent = "Secure checkout opened.";
+
+    const options = {
+      key: order.key_id,
+      amount: order.amount,
+      currency: order.currency,
+      name: "Ledgerly",
+      description: "Annual " + planKey + " subscription",
+      order_id: order.order_id,
+
+      handler: async function (payment) {
+        message.textContent = "Verifying payment securely...";
+
+        try {
+          const verifyResponse = await fetch(
+            LEDGERLY_SUPABASE_URL + "/functions/v1/razorpay-verify-payment",
+            {
+              method: "POST",
+              headers,
+              body: JSON.stringify({
+                razorpay_order_id: payment.razorpay_order_id,
+                razorpay_payment_id: payment.razorpay_payment_id,
+                razorpay_signature: payment.razorpay_signature
+              })
+            }
+          );
+
+          const verification = await verifyResponse.json();
+
+          if (!verifyResponse.ok || !verification.success) {
+            throw new Error(
+              verification.error || "Payment verification failed."
+            );
+          }
+
+          message.textContent =
+            "Payment successful! Your subscription is activated.";
+
+          document.getElementById("ledgerlyPaymentOrder").textContent =
+            "Payment verified successfully.";
+
+          setTimeout(() => window.location.reload(), 1800);
+
+        } catch (error) {
+          message.textContent =
+            "Payment received, but verification needs attention: " +
+            error.message;
+        }
+      },
+
+      modal: {
+        ondismiss: function () {
+          message.textContent =
+            "Checkout closed. No subscription activation was confirmed.";
+        }
+      },
+
+      theme: {
+        color: "#C6A15B"
+      }
+    };
+
+    const checkout = new Razorpay(options);
+
+    checkout.on("payment.failed", function (response) {
+      message.textContent =
+        response.error?.description || "Payment failed. Please try again.";
+    });
+
+    checkout.open();
+
   } catch (error) {
     message.textContent = error.message || "Unable to start payment.";
   } finally {
@@ -695,13 +781,12 @@ async function ledgerlyStartPayment(planKey, button) {
     button.textContent = original;
   }
 }
+
 function ledgerlyClosePayment() {
-  document.getElementById("ledgerlyPaymentFrame").src = "about:blank";
   document.getElementById("ledgerlyPaymentModal").classList.remove("open");
-  const message = document.getElementById("ledgerlyPaymentMessage");
-  if (message) message.textContent = "If you completed payment, refresh Ledgerly after the server verifies it.";
 }
 </script>
+
 
 <script>
 (function(){
