@@ -1,152 +1,159 @@
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
-const cors = {
-  "Access-Control-Allow-Origin": "https://bk7070765136-art.github.io",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const json = (data: unknown, status = 200) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: { ...cors, "Content-Type": "application/json" },
-  });
+function safeCompare(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
 
-Deno.serve(async (req) => {
+  let result = 0;
+  for (let i = 0; i < a.length; i++) {
+    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return result === 0;
+}
+
+Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: cors });
+    return new Response("ok", { headers: corsHeaders });
   }
 
-  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  const respond = (data: unknown, status = 200) =>
+    new Response(JSON.stringify(data), {
+      status,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
 
   try {
-    const authHeader = req.headers.get("Authorization") || "";
-    if (!authHeader.startsWith("Bearer ")) {
-      return json({ error: "Please sign in first" }, 401);
+    if (req.method !== "POST") {
+      return respond({ error: "Method not allowed" }, 405);
     }
 
-    const url = Deno.env.get("SUPABASE_URL")!;
-    const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const secret = Deno.env.get("RAZORPAY_KEY_SECRET");
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const razorpayKey = Deno.env.get("RAZORPAY_KEY_ID");
+    const razorpaySecret = Deno.env.get("RAZORPAY_KEY_SECRET");
 
-    if (!secret) return json({ error: "Razorpay secret missing" }, 500);
-
-    const auth = createClient(url, anon, {
-      global: { headers: { Authorization: authHeader } },
-      auth: { persistSession: false },
-    });
-
-    const { data: { user }, error: authError } = await auth.auth.getUser();
-    if (authError || !user) return json({ error: "Invalid session" }, 401);
-
-    const {
-      razorpay_order_id,
-      razorpay_payment_id,
-      razorpay_signature,
-    } = await req.json();
-
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      return json({ error: "Missing payment details" }, 400);
+    if (!supabaseUrl || !serviceKey || !razorpayKey || !razorpaySecret) {
+      return respond({ error: "Server configuration missing" }, 500);
     }
 
-    const admin = createClient(url, service, {
-      auth: { persistSession: false },
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) {
+      return respond({ error: "Please log in first" }, 401);
+    }
+
+    const supabase = createClient(supabaseUrl, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
     });
 
-    const { data: order, error: orderError } = await admin
+    const token = authHeader.replace("Bearer ", "");
+    const { data: authData, error: authError } =
+      await supabase.auth.getUser(token);
+
+    if (authError || !authData.user) {
+      return respond({ error: "Invalid login session" }, 401);
+    }
+
+    const body = await req.json();
+    const orderId = body.razorpay_order_id;
+    const paymentId = body.razorpay_payment_id;
+    const signature = body.razorpay_signature;
+
+    if (
+      typeof orderId !== "string" ||
+      typeof paymentId !== "string" ||
+      typeof signature !== "string"
+    ) {
+      return respond({ error: "Payment details missing" }, 400);
+    }
+
+    const { data: order, error: orderError } = await supabase
       .from("razorpay_orders")
-      .select("*")
-      .eq("order_id", razorpay_order_id)
-      .eq("user_id", user.id)
-      .single();
+      .select("order_id, user_id, amount_paise, currency, payment_status")
+      .eq("order_id", orderId)
+      .eq("user_id", authData.user.id)
+      .maybeSingle();
 
     if (orderError || !order) {
-      return json({ error: "Payment order not found" }, 404);
+      return respond({ error: "Order not found" }, 404);
     }
 
     if (order.payment_status === "paid") {
-      return json({ success: true, message: "Payment already verified" });
+      return respond({ success: true, message: "Payment already verified" });
     }
 
     const encoder = new TextEncoder();
-    const key = await crypto.subtle.importKey(
+    const cryptoKey = await crypto.subtle.importKey(
       "raw",
-      encoder.encode(secret),
+      encoder.encode(razorpaySecret),
       { name: "HMAC", hash: "SHA-256" },
       false,
-      ["sign"]
+      ["sign"],
     );
 
     const signatureBytes = await crypto.subtle.sign(
       "HMAC",
-      key,
-      encoder.encode(razorpay_order_id + "|" + razorpay_payment_id)
+      cryptoKey,
+      encoder.encode(`${orderId}|${paymentId}`),
     );
 
-    const expected = Array.from(new Uint8Array(signatureBytes))
-      .map(b => b.toString(16).padStart(2, "0"))
+    const expectedSignature = Array.from(new Uint8Array(signatureBytes))
+      .map((byte) => byte.toString(16).padStart(2, "0"))
       .join("");
 
-    if (expected.length !== razorpay_signature.length ||
-        !crypto.subtle.timingSafeEqual) {
-      // Use constant-time comparison below.
+    if (!safeCompare(expectedSignature, signature.toLowerCase())) {
+      return respond({ error: "Invalid payment signature" }, 400);
     }
 
-    const expectedBytes = encoder.encode(expected);
-    const receivedBytes = encoder.encode(String(razorpay_signature).toLowerCase());
-
-    if (expectedBytes.length !== receivedBytes.length) {
-      return json({ error: "Invalid payment signature" }, 400);
-    }
-
-    let diff = 0;
-    for (let i = 0; i < expectedBytes.length; i++) {
-      diff |= expectedBytes[i] ^ receivedBytes[i];
-    }
-
-    if (diff !== 0) return json({ error: "Invalid payment signature" }, 400);
-
-    const paymentResponse = await fetch(
-      "https://api.razorpay.com/v1/payments/" + encodeURIComponent(razorpay_payment_id),
+    const razorpayResponse = await fetch(
+      `https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`,
       {
         headers: {
-          "Authorization": "Basic " + btoa(
-            Deno.env.get("RAZORPAY_KEY_ID") + ":" + secret
-          ),
+          "Authorization":
+            "Basic " + btoa(`${razorpayKey}:${razorpaySecret}`),
         },
-      }
+      },
     );
 
-    const payment = await paymentResponse.json();
+    const payment = await razorpayResponse.json();
 
-    if (!paymentResponse.ok ||
-        payment.order_id !== razorpay_order_id ||
-        payment.status !== "captured" ||
-        payment.amount !== order.amount_paise ||
-        payment.currency !== order.currency) {
-      return json({ error: "Payment is not captured or amount does not match" }, 400);
+    if (
+      !razorpayResponse.ok ||
+      payment.status !== "captured" ||
+      payment.order_id !== orderId ||
+      payment.amount !== order.amount_paise ||
+      String(payment.currency).toUpperCase() !==
+        String(order.currency).toUpperCase()
+    ) {
+      return respond({ error: "Payment verification failed" }, 400);
     }
 
-    const { error: updateError } = await admin
-      .from("razorpay_orders")
-      .update({
-        payment_status: "paid",
-        payment_id: razorpay_payment_id,
-        payment_signature: razorpay_signature,
-        paid_at: new Date().toISOString(),
-      })
-      .eq("id", order.id)
-      .eq("payment_status", "created");
+    const { data: activation, error: activationError } =
+      await supabase.rpc("razorpay_complete_payment", {
+        p_order_id: orderId,
+        p_payment_id: paymentId,
+        p_amount_paise: payment.amount,
+        p_currency: payment.currency,
+      });
 
-    if (updateError) return json({ error: "Could not update payment record" }, 500);
+    if (activationError) {
+      console.error("Subscription activation error:", activationError);
+      return respond({ error: "Payment verified but subscription activation failed. Contact support." }, 500);
+    }
 
-    return json({ success: true, message: "Payment verified successfully" });
-
+    return respond({
+      success: true,
+      message: "Payment verified and subscription activated",
+      subscription: activation,
+    });
   } catch (error) {
-    return json({
-      error: error instanceof Error ? error.message : "Verification failed",
-    }, 500);
+    console.error("Verify payment error:", error);
+    return respond({ error: "Unexpected server error" }, 500);
   }
 });
